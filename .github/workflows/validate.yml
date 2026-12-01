@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # brand-sync.yml dispatches this on Dependabot branches after its sync commit.
+  workflow_dispatch:
 
 permissions:
   contents: read

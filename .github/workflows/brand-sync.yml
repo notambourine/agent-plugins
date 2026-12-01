@@ -1,0 +1,68 @@
+name: brand-sync
+
+# Dependabot moves the brand-kit pin but not the mirror, so every bump PR fails
+# `npm run brand` until `npm run brand:sync` is committed on top. This commits it.
+#
+# A push made with GITHUB_TOKEN starts no workflows, so the sync commit would carry
+# no required checks. Dispatching validate.yml on the branch reports them on the new head.
+
+on:
+  pull_request:
+    paths:
+      - package.json
+      - package-lock.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: brand-sync-${{ github.head_ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    # PR author, not github.actor: the actor is whoever triggered the run and can be spoofed.
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.head_ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+        with:
+          mode: firewall-free
+
+      # Uncached so the firewall sees the new tarball; no install scripts under a write token.
+      - name: Install dependencies
+        run: sfw npm ci --ignore-scripts
+
+      - name: Sync brand-kit mirror
+        run: npm run brand:sync && npm run brand
+
+      - name: Commit and re-run checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.head_ref }}
+          REPO: ${{ github.repository }}
+        run: |
+          git add plugins/nt-brand/skills/system
+          if git diff --cached --quiet; then
+            echo "mirror already matches the pin"
+            exit 0
+          fi
+          version=$(jq -r '.dependencies["@notambourine/brand-kit"]' package.json)
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "nt-brand: mirror brand kit $version"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:${HEAD_REF}"
+          gh workflow run validate.yml --repo "$REPO" --ref "$HEAD_REF"
