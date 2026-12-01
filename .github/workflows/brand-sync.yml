@@ -58,11 +58,15 @@ jobs:
           git add plugins/nt-brand/skills/system
           if git diff --cached --quiet; then
             echo "mirror already matches the pin"
-            exit 0
+          else
+            version=$(jq -r '.dependencies["@notambourine/brand-kit"]' package.json)
+            # The skip tag lets Dependabot keep rebasing a branch that carries this commit.
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m "nt-brand: mirror brand kit $version" -m "[dependabot skip]"
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:${HEAD_REF}"
           fi
-          version=$(jq -r '.dependencies["@notambourine/brand-kit"]' package.json)
-          git -c user.name='github-actions[bot]' \
-              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m "nt-brand: mirror brand kit $version"
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" "HEAD:${HEAD_REF}"
-          gh workflow run validate.yml --repo "$REPO" --ref "$HEAD_REF"
+          # Keyed on the head commit, not this run's push, so a re-run after a failed dispatch still reports checks.
+          if [ "$(git log -1 --format=%an)" = 'github-actions[bot]' ]; then
+            gh workflow run validate.yml --repo "$REPO" --ref "$HEAD_REF"
+          fi
