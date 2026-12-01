@@ -371,7 +371,9 @@ hr           { border: 0; border-top: 1px solid var(--line); margin: var(--sp-8)
    knows where to start in a column of one face. */
 .nt-prose > h1 + p { color: var(--fg1); font-size: 1.125em; line-height: 1.5; }
 /* One word per headline, as on every other surface. */
-.nt-prose :is(h1, h2) em { color: var(--accent-text); font-style: italic; }
+.nt-prose h1 em { color: var(--accent-text); font-style: italic; }
+/* A grey page reads as unbranded, so section heads and bullets carry the accent. */
+.nt-prose h2 { color: var(--accent-text); }
 
 /* Markers sit flush with the text column and nested markers land under the
    parent's text. ch is exact in a mono face, so the indent is the marker. A
@@ -381,6 +383,7 @@ hr           { border: 0; border-top: 1px solid var(--line); margin: var(--sp-8)
 .nt-prose :is(ul, ol) :is(ul, ol) { margin-top: 0.25em; }
 .nt-prose li + li { margin-top: 0.375em; }
 .nt-prose li::marker { color: var(--fg3); font-variant-numeric: tabular-nums; }
+.nt-prose ul > li::marker { color: var(--accent-text); }
 .nt-prose li > p { margin: 0; }
 .nt-prose li > p + p { margin-top: 0.5em; }
 
@@ -596,9 +599,3 @@ hr           { border: 0; border-top: 1px solid var(--line); margin: var(--sp-8)
   background-origin: content-box;
   box-sizing: content-box;
 }
-
-/* A signed document is read on screen, where a grey page reads as unbranded.
-   Section heads and bullets carry the accent; the deep tone holds contrast on
-   paper, and an H1 still keeps its one emphasized word. */
-.print-doc .nt-prose h2 { color: var(--accent-text); }
-.print-doc .nt-prose ul > li::marker { color: var(--accent-text); }

@@ -318,6 +318,52 @@ section .pass { background: var(--support-soft, rgba(88, 201, 185, 0.16)); color
 section .fail { background: var(--danger-soft, rgba(242, 128, 61, 0.16)); color: var(--danger-fg, #FFB38A); }
 section .warn { box-shadow: inset 0 0 0 1px var(--line-control, #6B6B73); color: var(--fg2, #C9C9CE); }
 
+/* A bold first cell lifts its row: the total, or the one row the headline is
+   about. As the last row it is the total, so it takes a rule above instead of
+   the hairline below. An italic first cell mutes the row, for a figure too
+   thin or too caveated to compare. */
+section tr:has(> td:first-child > strong:only-child) td { color: var(--fg1, #F5F5F7); font-weight: 600; }
+section tbody tr:last-child:has(> td:first-child > strong:only-child) td { border-top: 1px solid var(--line-control, #6B6B73); border-bottom: 0; }
+section tr:has(> td:first-child > em:only-child) td { color: var(--fg3, #8A8A92); }
+section td:first-child > em:only-child { font-style: normal; }
+
+/* The three shapes below read `--v`, a 0 to 1 figure deck-engine.mjs writes on
+   each cell. Without the engine they render as the plain table they are. */
+
+/* `<!-- _class: cohort -->` - a retention triangle. Tint carries the pattern
+   and the figure stays in the cell, so it survives greyscale print. Separate
+   cells, not collapsed: a hairline between two tints reads as a third color. */
+section.cohort table { table-layout: fixed; border-collapse: separate; border-spacing: 3px; font-size: 0.72em; }
+section.cohort :is(th, td) { border: 0; padding: 0.5em 0.7em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+section.cohort th { font-weight: 400; color: var(--fg3, #8A8A92); }
+section.cohort td[style*="--v"] {
+  background: color-mix(in srgb, var(--accent, #E75A7C) calc(8% + var(--v) * 52%), transparent);
+  color: var(--fg1, #F5F5F7);
+  border-radius: var(--r-xs, 6px);
+}
+section.cohort td.na { color: var(--fg-disabled, #6B6B73); }
+
+/* `<!-- _class: bars -->` - the last column is a ranked bar. The figure sits on
+   the bar's start so the two read as one mark; keep that column left-aligned. */
+section.bars :is(th, td):last-child { width: 56%; }
+section.bars td[style*="--v"] {
+  background: linear-gradient(color-mix(in srgb, var(--accent, #E75A7C) 38%, transparent) 0 0) left center / calc(var(--v) * 100%) 62% no-repeat;
+  color: var(--fg1, #F5F5F7);
+  font-variant-numeric: tabular-nums;
+}
+
+/* `<!-- _class: line -->` - the engine draws the table as this SVG. One accent
+   series; the rest stay grey so the slide has one thing to look at. */
+section .nt-chart { flex: 1 1 0; min-height: 0; width: 100%; overflow: visible; }
+section .nt-chart .grid { stroke: var(--line, #2A2A2E); stroke-width: 1; }
+section .nt-chart :is(.tick, .label) { font-family: var(--font-accent, ui-monospace, monospace); font-size: 12px; fill: var(--fg3, #8A8A92); }
+section .nt-chart .series { fill: none; stroke: var(--line-control, #6B6B73); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+section .nt-chart .dot { fill: var(--line-control, #6B6B73); }
+section .nt-chart .label { font-size: 13px; fill: var(--fg2, #C9C9CE); }
+section .nt-chart .series.accent { stroke: var(--accent, #E75A7C); stroke-width: 3; }
+section .nt-chart .dot.accent { fill: var(--accent, #E75A7C); }
+section .nt-chart .label.accent { fill: var(--accent-text, #E75A7C); font-weight: var(--fw-semibold, 600); }
+
 /* Five or six stats wrap to two rows of three, with a smaller number so both
    rows clear the sublabel. */
 section.stats ul:has(> li:nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 0.6em; }
