@@ -1,0 +1,261 @@
+---
+marp: true
+theme: nt
+paginate: true
+footer: Ecommerce retailer / Shape catalogue
+---
+
+<!-- _class: lead -->
+
+<p class="eyebrow">Cover / class lead</p>
+
+# every slide _shape_, once
+
+Each headline says when to reach for the shape. A deck uses a few of them.
+
+<p class="eyebrow">October 2026</p>
+
+---
+
+<p class="eyebrow">Agenda / no class</p>
+
+## the work done, then what comes _next_
+
+1. What the September release changed
+2. Where the cart stands
+3. Where next quarter focuses
+
+---
+
+<!-- _class: divider -->
+
+<p class="eyebrow">Break / class divider</p>
+
+# a section _starts_
+
+---
+
+<p class="eyebrow">Point / no class</p>
+
+## one claim and its _reason_
+
+Cart load time fell from 9.2 s to 6.2 s on mobile. It is still the slowest audited page.
+
+<p class="eyebrow">Mobile cart, median of five runs</p>
+
+---
+
+<!-- _class: stats -->
+
+<p class="eyebrow">Stats / class stats</p>
+
+## two to four figures _are_ the finding
+
+- **4x**
+  less page weight, 206 MB to 48 MB across audited pages
+- **5.0 s**
+  product page load on mobile, down from 8.4 s
+- **0**
+  layout shift on every audited page
+
+<p class="eyebrow">Lighthouse mobile, before and after 30 September 2026</p>
+
+---
+
+<!-- _class: stats -->
+
+<p class="eyebrow">Stats / class stats</p>
+
+## five or six figures wrap to _two_ rows
+
+- **4x**
+  less page weight, 206 MB to 48 MB
+- **5.0 s**
+  product page load, <span class="down good">-40.5%</span> from 8.4 s
+- **0**
+  layout shift on every audited page
+- **10**
+  of 12 audited pages got faster
+- **8**
+  pages inside the 5.0 s budget
+- **1**
+  page still fails: the cart at 6.2 s
+
+<p class="eyebrow">Lighthouse mobile, before and after 30 September 2026</p>
+
+---
+
+<!-- _class: split -->
+
+<p class="eyebrow">List / class split</p>
+
+## six short items take _two_ columns
+
+- Defer the reviews widget
+- Size product images for phones
+- Reserve space for the promo banner
+- Preload the cart's headline font
+- Drop the unused test script
+- Set a page-weight budget
+
+---
+
+<p class="eyebrow">Table / no class</p>
+
+## up to five rows, _compared_
+
+| Page       | Mobile load before | Mobile load after |
+| ---------- | ------------------ | ----------------- |
+| Home       | 7.9 s              | 4.6 s             |
+| Product    | 8.4 s              | 5.0 s             |
+| Cart       | 9.2 s              | 6.2 s             |
+| **Median** | 8.4 s              | 5.0 s             |
+
+<p class="eyebrow">Lighthouse mobile LCP, audited pages; a bold first cell lifts its row</p>
+
+---
+
+<!-- _class: dense -->
+
+<p class="eyebrow">Data / class dense</p>
+
+## every row, up to _twelve_
+
+| Page                                                                          | LCP before | LCP after |                                Change | Budget                               |
+| ----------------------------------------------------------------------------- | ---------: | --------: | ------------------------------------: | ------------------------------------ |
+| /                                                                             |      7.9 s |     4.6 s | <span class="down good">-41.8%</span> | <span class="pass">Pass</span>       |
+| /products/merino-crew-neck-sweater                                            |      8.4 s |     5.0 s | <span class="down good">-40.5%</span> | <span class="pass">Pass</span>       |
+| /cart                                                                         |      9.2 s |     6.2 s | <span class="down good">-32.6%</span> | <span class="fail">Fail</span>       |
+| /collections/womens-outerwear/waterproof-jackets-and-shells?sort=best-selling |      8.8 s |     5.4 s | <span class="down good">-38.6%</span> | <span class="warn">Needs work</span> |
+| /collections/mens                                                             |      8.1 s |     4.9 s | <span class="down good">-39.5%</span> | <span class="pass">Pass</span>       |
+| /collections/sale                                                             |      8.6 s |     5.2 s | <span class="down good">-39.5%</span> | <span class="warn">Needs work</span> |
+| /search                                                                       |      6.4 s |     4.4 s | <span class="down good">-31.3%</span> | <span class="pass">Pass</span>       |
+| /account/login                                                                |      5.1 s |     3.9 s | <span class="down good">-23.5%</span> | <span class="pass">Pass</span>       |
+| /pages/size-guide                                                             |      4.8 s |     4.8 s |        <span class="flat">0.0%</span> | <span class="pass">Pass</span>       |
+| /pages/store-locator                                                          |      5.8 s |     6.0 s |     <span class="up bad">+3.4%</span> | <span class="warn">Needs work</span> |
+| /blog/how-to-layer                                                            |      5.6 s |     4.1 s | <span class="down good">-26.8%</span> | <span class="pass">Pass</span>       |
+| /checkout                                                                     |      7.2 s |     5.0 s | <span class="down good">-30.6%</span> | <span class="pass">Pass</span>       |
+
+<p class="eyebrow">Lighthouse mobile LCP, before and after 30 September 2026; pass to 5.0 s, needs work to 6.0 s, fail above</p>
+
+---
+
+<!-- _class: cohort -->
+
+<p class="eyebrow">Cohort / class cohort</p>
+
+## groups followed over _time_
+
+| First order | Buyers | Month 1 | Month 2 | Month 3 | Month 4 |
+| ----------- | -----: | ------- | ------- | ------- | ------- |
+| June        |  4,120 | 18.2%   | 11.4%   | 8.9%    | 7.1%    |
+| July        |  3,860 | 17.6%   | 11.9%   | 9.2%    | -       |
+| August      |  4,410 | 19.1%   | 12.3%   | -       | -       |
+| September   |  4,050 | 23.4%   | -       | -       | -       |
+
+<p class="eyebrow">Share of first-time buyers who ordered again, by month since first order</p>
+
+---
+
+<!-- _class: bars -->
+
+<p class="eyebrow">Bars / class bars</p>
+
+## one measure, _ranked_
+
+| What the cart waits on | Time on mobile |
+| ---------------------- | -------------- |
+| Third-party scripts    | 2.4 s          |
+| Product images         | 1.6 s          |
+| Web fonts              | 0.7 s          |
+| Promo banner           | 0.5 s          |
+| _Everything else_      | 0.3 s          |
+| **Cart load time**     | 6.2 s          |
+
+<p class="eyebrow">Mobile cart, median of five runs; an italic first cell mutes its row, a bold one is the total</p>
+
+---
+
+<!-- _class: line -->
+
+<p class="eyebrow">Line / class line</p>
+
+## a trend across several _series_
+
+| Week   | Home  | Product | **Cart** |
+| ------ | ----- | ------- | -------- |
+| 25 Aug | 7.9 s | 8.4 s   | 9.2 s    |
+| 1 Sep  | 7.8 s | 8.5 s   | 9.3 s    |
+| 8 Sep  | 7.9 s | 8.3 s   | 9.1 s    |
+| 15 Sep | 8.0 s | 8.4 s   | 9.2 s    |
+| 22 Sep | 7.9 s | 8.4 s   | 9.2 s    |
+| 29 Sep | 7.7 s | 8.2 s   | 9.0 s    |
+| 6 Oct  | 4.7 s | 5.1 s   | 6.4 s    |
+| 13 Oct | 4.6 s | 5.0 s   | 6.2 s    |
+
+<p class="eyebrow">Lighthouse mobile LCP, weekly median; a bold header picks the accent series</p>
+
+---
+
+<!-- _class: quote -->
+
+> Product pages feel quick now. The cart is the one we still hear about.
+>
+> _Head of ecommerce_
+
+---
+
+![bg right:40% contain](../logo/export/mark-1024.png)
+
+<p class="eyebrow">Visual / no class</p>
+
+## an image _beside_ the point
+
+A change that adds page weight past the budget fails before it ships.
+
+---
+
+<p class="eyebrow">Figure / no class</p>
+
+## a small image and its _caption_
+
+![w:420](../logo/export/lockup-1024.png)
+
+_A failing check on a change that adds 400 KB._
+
+---
+
+<!-- _class: shot -->
+
+<p class="eyebrow">Shot / class shot</p>
+
+## one screenshot is the _evidence_
+
+![The budget check](../logo/export/lockup-2048.png)
+
+_The same check, as the reviewer sees it._
+
+---
+
+<!-- _class: compare -->
+
+<p class="eyebrow">Compare / class compare</p>
+
+## two screenshots, _side_ by side
+
+- ![The budget check on desktop](../logo/export/lockup-1024.png)
+  Desktop
+- ![The budget check on a phone](../logo/export/monogram-1024.png)
+  Phone
+
+<p class="eyebrow">Captured 15 October 2026</p>
+
+---
+
+<p class="eyebrow">Close / no class</p>
+
+## end on direction, broad to _narrow_
+
+1. **Focus:** the cart, the slowest audited page and the last step before payment
+2. **Size:** one November release of three or four changes
+3. **How:** the changes get picked in a working session, scripts first
