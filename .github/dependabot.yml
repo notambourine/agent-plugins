@@ -5,8 +5,7 @@ updates:
   # @notambourine/brand-kit, the golden set behind the nt-brand system skill.
   #
   # Dependabot only moves the pin. The bytes an install ships live in
-  # plugins/nt-brand/skills/system/, so every bump PR needs `npm run brand:sync`
-  # committed on top of it or `npm run brand` fails the PR.
+  # plugins/nt-brand/skills/system/; brand-sync.yml commits `npm run brand:sync` on top.
   #
   # No cooldown, unlike the actions block below. That one
   # waits out a supply-chain window on code from strangers. This is a package we
