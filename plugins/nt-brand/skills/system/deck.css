@@ -253,6 +253,87 @@ section.stats li > strong:first-child {
 /* Marp renders a newline as `<br>`; after a block-level number it is a blank line. */
 section.stats li > strong:first-child + br { display: none; }
 
+/* `<!-- _class: summary -->` - the takeaways as numbered cards, two across.
+   A link ending an item is its slide reference, pinned to the card's foot. */
+section.summary ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7em;
+  counter-reset: nt-summary;
+}
+section.summary ol li {
+  counter-increment: nt-summary;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0.8em 1em;
+  background: var(--bg-card, #141416);
+  border: 1px solid var(--line, #2A2A2E);
+  border-radius: var(--r-md, 14px);
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: 1.1em;
+  line-height: 1.25;
+  color: var(--fg1, #F5F5F7);
+}
+section.summary ol li::before {
+  content: counter(nt-summary, decimal-leading-zero);
+  font-family: var(--font-accent, ui-monospace, monospace);
+  font-size: 0.6em;
+  font-weight: var(--fw-semibold, 600);
+  color: var(--accent-text, #E75A7C);
+  margin-bottom: 0.5em;
+}
+section.summary ol li > a:last-child {
+  margin-top: auto;
+  padding-top: 1.2em;
+  align-self: flex-start;
+  font-family: var(--font-accent, ui-monospace, monospace);
+  font-size: 0.55em;
+  color: var(--fg3, #8A8A92);
+  text-decoration: none;
+}
+
+/* `<!-- _class: stage -->` - sets the stage: the statement on the left, and
+   a list of bold-led facts (prepared by, period, source) as a rail beside it. */
+section.stage {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  grid-auto-rows: min-content;
+  align-content: start;
+  column-gap: 1.6em;
+}
+section.stage > :not(header, footer) { grid-column: 1; }
+section.stage > p:not(.eyebrow) { margin-bottom: 0.7em; }
+section.stage > ul {
+  grid-column: 2;
+  grid-row: 1 / span 8;
+  list-style: none;
+  margin: 0;
+  padding: 0.9em 1em;
+  background: var(--bg-card, #141416);
+  border: 1px solid var(--line, #2A2A2E);
+  border-radius: var(--r-md, 14px);
+  font-size: 0.72em;
+  line-height: 1.4;
+}
+section.stage > ul li { margin-bottom: 0.9em; }
+section.stage > ul li:last-child { margin-bottom: 0; }
+section.stage > ul li > strong:first-child {
+  display: block;
+  font-size: 0.8em;
+  font-weight: var(--fw-semibold, 600);
+  letter-spacing: var(--ls-allcaps, 0.08em);
+  text-transform: uppercase;
+  color: var(--accent-text, #E75A7C);
+}
+section.stage > ul li > strong:first-child + br { display: none; }
+
+/* `<!-- _class: stats opener -->` - the slide that opens a section: an accent
+   rule across the top edge sets it apart from the tables that follow. */
+section.opener { border-top: 8px solid var(--accent, #E75A7C); }
+
 /* An italic line right under an image alone in its paragraph is the caption,
    as in prose.css. */
 section p:has(> img:only-child) + p:has(> em:only-child) {
@@ -271,7 +352,7 @@ section p:has(> img:only-child) + p:has(> em:only-child) {
 section :is(th, td)[style*="right"] { font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* A URL path has no space to break at, so without this it sets the column's
    width and pushes the table off the slide. */
-section :is(th, td):first-child { overflow-wrap: anywhere; }
+section :is(th, td):first-child { overflow-wrap: anywhere; min-width: 12ch; }
 
 /* `<!-- _class: dense -->` - ten to twelve rows on one slide. Fixed layout, so
    a long first cell truncates instead of renegotiating every column, and one

@@ -40,6 +40,8 @@ where each one lives.
 - Bring direction that generates work, broad to narrow: the focus and its
   evidence, the size of the effort, then how the work gets chosen. Never bring a
   finished list of items to approve.
+- Use plain words. A term is the client's only when it comes from something they
+  wrote, said, or show on their own site; a name in the repo is not.
 - Say "platform", not a vendor, unless the reader runs on it.
 - Describe constraints without blaming whoever built the system.
 - Sentence case; uppercase only for pink eyebrows and deck footers. ASCII

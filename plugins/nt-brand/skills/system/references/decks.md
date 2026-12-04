@@ -6,12 +6,12 @@ shows every shape below. Both render as is.
 Explain the client's system with typographic concept diagrams built from brand
 tokens. Do not substitute photography or icons for a chart.
 
-Use this slide grammar: numbered eyebrow, lowercase display headline with one
-emphasized word, short body or concept diagram, source sublabel, running footer.
-Use `.eyebrow` for both labels and write them in sentence case. The theme
-uppercases the first in pink and turns a later one into a muted source note
-pinned above the footer. Content slides anchor to the top so headlines hold
-their position; only the cover, dividers, and quotes center.
+Use this slide grammar: numbered eyebrow, lowercase display headline with the
+word or phrase it turns on emphasized, short body or concept diagram, source
+sublabel, running footer. Use `.eyebrow` for both labels and write them in
+sentence case. The theme uppercases the first in pink and turns a later one into
+a muted source note pinned above the footer. Content slides anchor to the top so
+headlines hold their position; only the cover, dividers, and quotes center.
 
 ## Render
 
@@ -45,19 +45,36 @@ page. The theme reads the document root; its color fallbacks do not provide font
 faces or logo data. Do not mistake a deck that renders for one whose assets
 loaded.
 
-## Say each thing once
+## Agree the cases first
 
-`examples/deck.md` is the deck to copy: cover, agenda, results, what is left,
-what comes next. `examples/deck-shapes.md` is the catalogue, one slide a shape,
-and is not a deck to send.
+- Before any slide exists, propose three to five cases in chat. Give each its
+  claim, what drives it, and its weakest point. Build only what the principal
+  approves; approval is room to deepen a case, never to add one.
+- Split a deck that serves two purposes into two decks.
+- State a claim as a change and what drove it. Treat it as unearned until
+  something other than that driver is ruled out: mix, season, sample size, a
+  period too young to read.
 
-- Use the fewest slides that carry the meeting. Seven is typical.
+## Order the deck as a case
+
+`examples/deck.md` is the deck to copy. `examples/deck-shapes.md` is the
+catalogue, one slide a shape, and is not a deck to send.
+
+1. Cover.
+2. Stage: what was looked at, with who prepared it, the period, the source, and
+   the figures that anchor the rest.
+3. Summary: the approved claims as cards, each linked to its section. The
+   presenter jumps from here; the reader who was not in the room stops here.
+4. A section per claim: an opener carrying the claim, one sentence on how it
+   came about, and its figures, then the tables behind it.
+5. Close.
+
+- Use the fewest slides that carry the meeting.
 - Make each point on one slide. Two slides with the same takeaway are one slide;
   keep the shape that shows it best.
-- Show each figure once. A stat card is not repeated as a table row or in a
-  summary slide.
+- Show a figure on its opener and once in the table behind it, nowhere else.
 - Pick a shape because the content has its structure, never to vary the deck.
-- Skip dividers under ten slides.
+- Keep dividers for an appendix; an opener starts a section.
 - Close on direction that generates work, never on a finished list of items. A
   list of five tests gets picked apart line by line; a focus, a size, and a way
   of choosing get settled in order and start the work.
@@ -67,28 +84,31 @@ and is not a deck to send.
 ## Shapes
 
 Front matter sets `marp: true`, `theme: nt`, `paginate: true`, and a `footer:`
-naming the client by sector and the deck's subject. Separate slides with `---`.
-Select a shape with `<!-- _class: name -->`.
+naming the client and the deck's subject. The examples are white-labelled; a
+client's deck names the client and the tools they run on. Separate slides with
+`---`. Select a shape with `<!-- _class: name -->`.
 
-| Shape   | Class     | Reach for it when                                          | Source                                                                                                                          |
-| ------- | --------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Cover   | `lead`    | Always, first.                                             | Eyebrow, H1, one-line purpose, date sublabel.                                                                                   |
-| Agenda  | none      | The meeting reports work and what comes next.              | H2 plus an ordered list of three to five items: the work done, then what comes next.                                            |
-| Break   | `divider` | A section starts in a deck long enough to need sections.   | Numbered eyebrow and an H1 naming the section.                                                                                  |
-| Point   | none      | One claim needs its reason or a short list.                | Eyebrow, H2, at most two sentences or five bullets.                                                                             |
-| Stats   | `stats`   | Two to six figures are the finding.                        | Bullets, each `**figure**` then the label. Five or six wrap to two rows of three.                                               |
-| List    | `split`   | Five or six short items would overflow one column.         | Short bullets; the theme sets them in two columns.                                                                              |
-| Table   | none      | Up to five rows compare on two or three measures.          | A table, sourced in a sublabel.                                                                                                 |
-| Data    | `dense`   | The reader needs every row, up to twelve.                  | A table of at most five columns under a one-line H2. Every cell stays on one line; a long first cell ends in an ellipsis.       |
-| Cohort  | `cohort`  | Groups are followed over time: retention, repeat purchase. | A table of cohorts by period, at most eight rows. Percent cells tint by value; write a period that has not happened yet as `-`. |
-| Bars    | `bars`    | One measure ranks categories.                              | A table of at most eight rows whose last column is the measure, left-aligned. Order rows from the largest.                      |
-| Line    | `line`    | A trend runs over several series or more than six points.  | A table: the first column is the x axis and each later column a series, at most four. A bold header picks the accent series.    |
-| Quote   | `quote`   | The client's own words make the point.                     | One blockquote; an italic last line is the attribution.                                                                         |
-| Visual  | none      | An image supports a point without being the point.         | `![bg right:40% contain](path)` beside an eyebrow and H2.                                                                       |
-| Figure  | none      | A small image needs a caption.                             | An image alone in its paragraph; an italic line captions.                                                                       |
-| Shot    | `shot`    | One screenshot is the evidence.                            | One screenshot alone in its paragraph, scaled to fill the slide uncropped; an italic line captions.                             |
-| Compare | `compare` | Two screenshots differ in a way worth seeing.              | Two bullets, each an image then its label on the next line.                                                                     |
-| Close   | none      | Always, last.                                              | The direction, broad to narrow: the focus and its evidence, the size of the effort, how the work gets chosen.                   |
+| Shape   | Class     | Reach for it when                                          | Source                                                                                                                                              |
+| ------- | --------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cover   | `lead`    | Always, first.                                             | Eyebrow, H1, one-line purpose, date sublabel.                                                                                                       |
+| Stage   | `stage`   | Always, second.                                            | H2, one or two paragraphs, then bullets of `**Label**` and its value on the next line: prepared by, period, source, anchors.                        |
+| Summary | `summary` | Always, third.                                             | An ordered list of two to four claims, each ending in a link to its section: `[Slide 6](#6)`.                                                       |
+| Opener  | `opener`  | A section starts.                                          | Add it to `stats`: the claim as H2, one sentence on how it came about, then the figures. Alone, it marks a section's first slide.                   |
+| Break   | `divider` | A section starts in a deck long enough to need sections.   | Numbered eyebrow and an H1 naming the section.                                                                                                      |
+| Point   | none      | One claim needs its reason or a short list.                | Eyebrow, H2, at most two sentences or five bullets.                                                                                                 |
+| Stats   | `stats`   | Two to six figures are the finding.                        | Bullets, each `**figure**` then the label. Five or six wrap to two rows of three.                                                                   |
+| List    | `split`   | Five or six short items would overflow one column.         | Short bullets; the theme sets them in two columns.                                                                                                  |
+| Table   | none      | Up to five rows compare on two or three measures.          | A table, sourced in a sublabel.                                                                                                                     |
+| Data    | `dense`   | The reader needs every row, up to twelve.                  | A table of at most five columns under a one-line H2. Every cell stays on one line; a long first cell ends in an ellipsis.                           |
+| Cohort  | `cohort`  | Groups are followed over time: retention, repeat purchase. | A table of cohorts by period, at most seven rows under a one-line H2. Percent cells tint by value; write a period that has not happened yet as `-`. |
+| Bars    | `bars`    | One measure ranks categories.                              | A table of at most eight rows whose last column is the measure, left-aligned. Order rows from the largest.                                          |
+| Line    | `line`    | A trend runs over several series or more than six points.  | A table: the first column is the x axis and each later column a series, at most four. A bold header picks the accent series.                        |
+| Quote   | `quote`   | The client's own words make the point.                     | One blockquote; an italic last line is the attribution.                                                                                             |
+| Visual  | none      | An image supports a point without being the point.         | `![bg right:40% contain](path)` beside an eyebrow and H2.                                                                                           |
+| Figure  | none      | A small image needs a caption.                             | An image alone in its paragraph; an italic line captions.                                                                                           |
+| Shot    | `shot`    | One screenshot is the evidence.                            | One screenshot alone in its paragraph, scaled to fill the slide uncropped; an italic line captions.                                                 |
+| Compare | `compare` | Two screenshots differ in a way worth seeing.              | Two bullets, each an image then its label on the next line.                                                                                         |
+| Close   | none      | Always, last.                                              | The direction, broad to narrow: the focus and its evidence, the size of the effort, how the work gets chosen.                                       |
 
 In any table, a `---:` column right-aligns its figures, and a long first cell
 wraps unless the slide is `dense`. Two sets of inline marks work in a cell or a
@@ -121,13 +141,33 @@ cover.
 
 ## Content
 
-- Make each headline the slide's takeaway, not its topic.
+- Put a claim on a summary card or a section opener. Title a supporting table
+  for what it holds: the measure, the group, the period.
+- Never write a slide about the deck: no agenda, no counted headline such as
+  "four things to look at", no "what the numbers say".
+- Emphasize the word or phrase the slide turns on. It need not come last, and a
+  label may go without.
+- Mark what is believed apart from what the numbers show: start the sentence
+  `**What we believe:**`.
+- Name a test by the kind of change, "headline and copy", never the change
+  itself.
 - Pull numbers from the source with their comparison and measurement window, and
   put the source in the sublabel. Follow the voice rules for anything a client
   sees.
 - Use real images only: client screenshots, charts exported from the data, or
   kit artwork. Ask for an asset rather than substituting stock or generated
   imagery. Reference them relative to the deck file.
+
+## Check before showing
+
+- On every draft, sum each table, recompute each ratio, compare every figure
+  that appears on two slides, and match each period to the stage slide.
+- On the first full draft, once, have a fresh agent read only the rendered
+  slides and report what each claims, whether its cells support that, and which
+  words need explaining. Carry its findings forward by hand; never rerun it on
+  later drafts.
+- Weigh its advice against the brief. It asks for instructions to the client and
+  for causes the deck was never asked to find, and it misreads small type.
 
 Keep the running lockup so an exported PDF identifies itself. A full-bleed
 `![bg]` slide hides corner furniture, including that lockup; account for the
