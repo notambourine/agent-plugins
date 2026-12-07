@@ -17,13 +17,55 @@ Each headline says when to reach for the shape. A deck uses a few of them.
 
 ---
 
-<p class="eyebrow">Agenda / no class</p>
+<!-- _class: stage -->
 
-## the work done, then what comes _next_
+<p class="eyebrow">Stage / class stage</p>
 
-1. What the September release changed
-2. Where the cart stands
-3. Where next quarter focuses
+## what was looked at, and _on what terms_
+
+The statement sits on the left: what changed, and what was measured against what.
+
+The rail beside it carries the facts every later slide leans on.
+
+- **Prepared by**
+  NoTambourine, October 2026
+- **Period**
+  25 August to 13 October 2026
+- **Source**
+  Lighthouse mobile, median of five runs
+- **Pages audited**
+  12, covering 80% of mobile visits
+
+---
+
+<!-- _class: summary -->
+
+<p class="eyebrow">Summary / class summary</p>
+
+## the claims, each _linked_ to its section
+
+1. product pages load 40% faster on phones since the September release [Slide 5](#5)
+2. the cart is still the slowest page, and scripts are most of its wait [Slide 5](#5)
+3. next quarter focuses on the cart [Slide 5](#5)
+
+---
+
+<!-- _class: stats opener -->
+
+<p class="eyebrow">Opener / class stats opener</p>
+
+## a section opens on _its claim_
+
+One sentence says how it came about.
+
+- **5.0 s**
+  product page load on mobile, down from 8.4 s
+- **4x**
+  less page weight, 206 MB to 48 MB
+- **10**
+  of 12 audited pages got faster
+
+<p class="eyebrow">Lighthouse mobile, before and after 30 September 2026</p>
 
 ---
 
