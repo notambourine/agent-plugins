@@ -19,9 +19,10 @@ Apply the brand without padding.
   [voice and copy audit](references/voice.md) and build from its golden set.
 - For proof points or adding a client result, read
   [case studies](references/case-studies/README.md); never name the client.
-- For slide authoring or deck export, read [deck guidance](references/decks.md).
-  Load visual or voice guidance only when designing slides or writing/reviewing
-  their copy.
+- For slide authoring or deck export, read [deck guidance](references/decks.md)
+  and, for any deck a client sees, [voice and copy audit](references/voice.md).
+  Load visual guidance only when designing slides. Reread both before a rebuild
+  and after the session has been summarised; never work from memory of them.
 - For a contract, proposal, report, or any other non-deck PDF, read
   [document guidance](references/documents.md).
 - For a color, type, spacing, or component value, inspect the relevant CSS
