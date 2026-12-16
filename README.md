@@ -25,10 +25,10 @@ codex plugin list --json --available -m notambourine |
   while read -r plugin; do codex plugin add "$plugin"; done
 ```
 
-Start a new Codex thread after installing. Codex gets `nt-brand`, `nt-dev`, `nt-pm`, and
-`nt-voice`, and it runs their skills but none of their hooks. `nt-seo-spider`,
-`nt-shopify`, and `nt-vendor` depend on a Claude Code MCP server, hook, or skill format
-and install only there.
+Start a new Codex thread after installing. Codex gets `nt-brand`, `nt-dev`, `nt-pm`,
+`nt-tickets`, and `nt-voice`, and it runs their skills but none of their hooks.
+`nt-seo-spider`, `nt-shopify`, and `nt-vendor` depend on a Claude Code MCP server, hook,
+or skill format and install only there.
 
 ## Plugins
 
@@ -39,6 +39,7 @@ and install only there.
 | `nt-pm`         | Client call agendas and follow-ups, deploy notes, weekly recaps, and Drive share links. Client facts stay out of it  |
 | `nt-seo-spider` | Screaming Frog's MCP server and a `crawl` skill. Needs SEO Spider 25 or later                                        |
 | `nt-shopify`    | Blocks writes to a live Shopify store                                                                                |
+| `nt-tickets`    | Meeting notes to GitHub issues on a repo's board. Copy changes can go to Copilot; the rest lands in the backlog      |
 | `nt-voice`      | Edits prose so it reads as written by a person                                                                       |
 | `nt-vendor`     | Third-party skills: `codebase-design`, `audit-codebase`, `improve-codebase-architecture`, `install-anti-slop`, `eli5` |
 | `wormhook`      | Blocks npm and PyPI supply-chain malware before it runs                                                              |

@@ -26,6 +26,12 @@
       "strict": false
     },
     {
+      "name": "nt-tickets",
+      "source": "./plugins/nt-tickets",
+      "description": "Turns Granola meeting notes into GitHub issues on a repo's project board. A setup skill pins the folder, board, and label per repo. Copy changes can go to Copilot; the rest lands in the backlog. Drafts until the repo config opts in.",
+      "strict": false
+    },
+    {
       "name": "nt-voice",
       "source": "./plugins/nt-voice",
       "description": "Edits prose so it reads as written by a person: a light phrasing pass for an authored draft, or a full rewrite for a machine draft.",
