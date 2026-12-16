@@ -1,8 +1,8 @@
 # Output contract
 
-`intake`, `agenda`, `follow-up`, and `tick` write through the targets below. `shipped` and
-`weekly-recap` use only `deck`, and `share` uses `deck` and `pdf`. Every write carries a
-ledger key; see [ledger.md](ledger.md).
+`intake`, `agenda`, `follow-up`, `tickets`, and `tick` write through the targets below.
+`shipped` and `weekly-recap` use only `deck`, and `share` uses `deck` and `pdf`. Every
+write carries a ledger key; see [ledger.md](ledger.md).
 
 ## Targets
 
@@ -12,14 +12,15 @@ ledger key; see [ledger.md](ledger.md).
 | `drive`          | A Google Doc in `sources.drive`                          | Google Drive connector                         |
 | `pdf`            | A branded document PDF; see [Documents](#documents)      | `nt-brand`, `pandoc`, and Chrome               |
 | `deck`           | A Marp deck and its PDF; see [Decks](#decks)             | `nt-brand`, marp-cli through `npx`, and Chrome |
-| `github`         | One issue per action item in `sources.github`            | `gh` CLI, or the GitHub connector in the cloud |
+| `github`         | Issues in `sources.github`, per [tickets.md](tickets.md) | `gh` CLI, or the GitHub connector in the cloud |
 | `chat`           | The text, returned in the conversation and written nowhere | none                                         |
 
 ## Approval
 
 - With `draft`, send every output to the user's own Slack DM under a heading that names
   the intended target. Create no issues; list them in the draft. Without Slack, fall back
-  to `chat`.
+  to `chat`. An interactive `tickets` run asks before it files; see
+  [tickets.md](tickets.md#approval).
 - With `post`, write to the target. Nothing reaches a client unless the context file says
   `post`.
 

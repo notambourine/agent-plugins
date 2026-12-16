@@ -41,8 +41,9 @@ The decision or next step that matters most, in one line.
 ```
 
 Write to every target per [../../outputs.md](../../outputs.md). For `deck`, start from
-[../../examples/follow-up.deck.md](../../examples/follow-up.deck.md). For `github`, open
-one issue per action item NoTambourine owns. Items the client owns stay in the message.
+[../../examples/follow-up.deck.md](../../examples/follow-up.deck.md). For `github`, file
+the buildable work NoTambourine owns per [../../tickets.md](../../tickets.md). Items the
+client owns stay in the message.
 
 When the next meeting is still to schedule, propose two or three slots in the follow-up,
 taken from the user's free time in working hours. With `calendar: hold`, also hold the
