@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nt-pm",
-  "description": "Drafts client call agendas and follow-ups, deploy notes, and weekly recaps in plain English.",
+  "description": "Drafts client call agendas and follow-ups, deploy notes, and weekly recaps in plain English, and files tickets from meeting notes.",
   "author": {
     "name": "NoTambourine LLC",
     "url": "https://notambourine.com"

@@ -1,7 +1,7 @@
 # Ledger contract
 
-`agenda`, `follow-up`, and `tick` record every write under a key, so a loop that runs
-every 15 minutes never writes the same output twice.
+`agenda`, `follow-up`, `tickets`, and `tick` record every write under a key, so a loop
+that runs every 15 minutes never writes the same output twice.
 
 ## Key
 
@@ -11,8 +11,10 @@ nt:<eventId>:<instanceStartUTC>:<phase>
 
 `instanceStartUTC` is the occurrence's start time as `YYYYMMDDTHHMMZ`. It separates the
 instances of a recurring event, and it changes when a call moves, so a moved call gets a
-new agenda. `phase` is `agenda`, `follow-up`, or `schedule`. A run with no calendar event
-uses `nt:manual:<client>:<YYYYMMDD>:<phase>`.
+new agenda. `phase` is `agenda`, `follow-up`, `schedule`, or `tickets`. A run with no
+calendar event uses `nt:manual:<client>:<YYYYMMDD>:<phase>`. `tickets` keys on the notes and not the
+event, so an internal meeting with no client attendee has a key:
+`nt:granola:<meetingId>:tickets`.
 
 ## Where the key goes
 
@@ -21,7 +23,9 @@ second step:
 
 - Slack: the final context line of the draft DM or channel message.
 - Google Doc: the end of the title.
-- GitHub issue: an `<!-- nt:... -->` comment in the body.
+- GitHub issue: an `<!-- nt:... -->` comment in the body. `tickets` writes it as the
+  section markers in [tickets.md](tickets.md#write), where a found key means update and
+  not skip.
 - Calendar hold: the event description.
 
 Before any write, search the first target for the key. If the key is there, skip the

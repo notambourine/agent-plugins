@@ -36,7 +36,7 @@ and install only there.
 | --------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `nt-brand`      | The brand kit: tokens, components, fonts, logos, deck and document PDF export, voice, doctrine, and case studies     |
 | `nt-dev`        | Commits, pull requests, issues, end-of-day and end-of-week updates, session recall, and repo cleanup in house style  |
-| `nt-pm`         | Client call agendas and follow-ups, deploy notes, weekly recaps, and Drive share links. Client facts stay out of it  |
+| `nt-pm`         | Client call agendas and follow-ups, tickets from meeting notes, deploy notes, weekly recaps, and Drive share links   |
 | `nt-seo-spider` | Screaming Frog's MCP server and a `crawl` skill. Needs SEO Spider 25 or later                                        |
 | `nt-shopify`    | Blocks writes to a live Shopify store                                                                                |
 | `nt-voice`      | Edits prose so it reads as written by a person                                                                       |
