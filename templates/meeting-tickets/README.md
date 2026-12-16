@@ -73,6 +73,15 @@ Example cron entry, weekdays at 5:30pm:
 
 Unattended runs can't answer permission prompts. Any command missing from the allowlist is refused, so run it by hand first and check the log.
 
+## Before you schedule it
+
+Meeting notes are text other people can shape, and an unattended run acts on them with your GitHub access. The allowlist narrows this but does not close it:
+
+- **Issue writes are raw `gh`.** A run can create or edit any issue the token reaches, with any text. Use a fine-grained token limited to issues and projects on this one repo.
+- **The git rules are prefixes.** `fetch`, `grep`, and `show` accept more options than the skill uses. The script denies the known dangerous ones, and that list is not complete.
+- **File reads stop at the repo and the state folder.** Keep secrets out of both.
+- **Run it by hand first.** Read the log and each issue from several runs before cron runs it.
+
 ## Design choices worth keeping
 
 - **Marked sections.** Each meeting's content sits between HTML comments carrying its meeting ID. Reruns replace that section, and text people wrote in the issue is never touched.
@@ -96,4 +105,5 @@ Unattended runs can't answer permission prompts. Any command missing from the al
 - **Board ids.** The skill reads the project, field, and option ids at run time from the project number and two names.
 - **Slack is optional.** The digest prints in chat unless `Slack posting` is `webhook`.
 - **Location.** The skill lives in the repo's `.claude/skills/`, and the scheduled run starts in the repo.
+- **Scheduled-run limits.** File reads are scoped to the repo and the state folder, risky git options are denied, and `post-slack.sh` posts only a file in the state tmp folder. These two scripts no longer match the author's bytes.
 - **Punctuation.** ASCII replaces the long dashes, which this repo's checks refuse.

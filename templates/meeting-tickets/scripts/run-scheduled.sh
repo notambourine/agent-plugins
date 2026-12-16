@@ -21,6 +21,8 @@ cd "$REPO" || exit 1
   claude -p "/meeting-tickets new" \
     --add-dir "$REPO" "$STATE" \
     --disallowedTools "Edit(/$REPO/**)" \
+      "Bash(git * --open-files-in-pager*)" "Bash(git * -O*)" \
+      "Bash(git * --upload-pack*)" "Bash(git * --output*)" "Bash(git * --ext-diff*)" \
     --allowedTools \
       "mcp__claude_ai_Granola__search_meetings" \
       "mcp__claude_ai_Granola__get_meetings" \
@@ -32,6 +34,6 @@ cd "$REPO" || exit 1
       "Bash(git -C $REPO fetch:*)" "Bash(git -C $REPO grep:*)" "Bash(git -C $REPO show:*)" \
       "Bash(python3 $SKILL/scripts/merge-body.py:*)" \
       "Bash(bash $SKILL/scripts/post-slack.sh:*)" \
-      "Read" "Edit(/$STATE/**)"
+      "Read(/$REPO/**)" "Read(/$STATE/**)" "Edit(/$STATE/**)"
   echo "=== $(date '+%F %T') exit $?"
 } >> "$LOG" 2>&1
