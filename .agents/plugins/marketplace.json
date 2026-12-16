@@ -41,6 +41,18 @@
       "category": "Productivity"
     },
     {
+      "name": "nt-tickets",
+      "source": {
+        "source": "local",
+        "path": "./plugins/nt-tickets"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "nt-voice",
       "source": {
         "source": "local",
