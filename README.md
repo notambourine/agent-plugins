@@ -88,5 +88,7 @@ blocked command on purpose, run it yourself outside the agent.
 ## More
 
 - [CONTRIBUTING.md](CONTRIBUTING.md) covers naming, layout, hooks, and the two mirrors.
+- [templates/meeting-tickets](templates/meeting-tickets/README.md) is a fill-in skill that turns
+  one repo's meeting notes into GitHub tickets.
 - The license is [MIT](LICENSE). Third-party notices are in
   [vendor/NOTICE.md](vendor/NOTICE.md).
