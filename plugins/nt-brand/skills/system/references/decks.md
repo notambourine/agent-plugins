@@ -144,7 +144,10 @@ cover.
 - Put a claim on a summary card or a section opener. Title a supporting table
   for what it holds: the measure, the group, the period.
 - Never write a slide about the deck: no agenda, no counted headline such as
-  "four things to look at", no "what the numbers say".
+  "four things to look at", no "what the numbers say", no slide for the method
+  such as "three windows, read separately", no pointer such as "what launch
+  subscribers show next". Let the dates and labels on each slide carry the
+  structure.
 - Emphasize the word or phrase the slide turns on. It need not come last, and a
   label may go without.
 - Mark what is believed apart from what the numbers show: start the sentence
@@ -160,6 +163,12 @@ cover.
 
 ## Check before showing
 
+Never export a deck, or overwrite a shared PDF, until these checks have run on
+that draft. Only the principal waives one; a skipped check reported afterwards
+is not a waiver.
+
+- Before building, list every label coined during analysis or in chat. None may
+  appear on a slide; use the client's term or plain words.
 - On every draft, sum each table, recompute each ratio, compare every figure
   that appears on two slides, and match each period to the stage slide.
 - On the first full draft, once, have a fresh agent read only the rendered
@@ -168,6 +177,7 @@ cover.
   later drafts.
 - Weigh its advice against the brief. It asks for instructions to the client and
   for causes the deck was never asked to find, and it misreads small type.
+- On any deck a client sees, run `/nt-voice:human-voice` on the slide copy.
 
 Keep the running lockup so an exported PDF identifies itself. A full-bleed
 `![bg]` slide hides corner furniture, including that lockup; account for the
