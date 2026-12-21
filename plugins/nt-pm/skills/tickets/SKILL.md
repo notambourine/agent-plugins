@@ -36,8 +36,13 @@ in the words a reporter would use. When an open issue covers the same work, draf
 comment that adds what the meeting decided, and leave its body alone. Never close,
 retitle, relabel, or reassign an existing issue.
 
-Only a person starts this skill. Show every draft with its match, then ask which to
-file, and file only those. With nobody to ask, file nothing and return the drafts. Each new issue carries the
+Only a person starts this skill. Show every draft with its match and ask what to change
+before asking which to file. Apply each correction to the drafts, then record it so the
+next run keeps it. One about this client goes in the context body under Conventions, per
+[../../client-config.md](../../client-config.md#body). One that would hold for any client
+goes at the end of the report as a proposed change to this skill, worded without the
+client. File only the drafts the user picks. With nobody to ask, file nothing and return
+the drafts. Each new issue carries the
 `from-meeting` label, created when the repo lacks it, so the team can tell it from an
 issue a person filed.
 
