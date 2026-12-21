@@ -41,7 +41,7 @@ and install only there.
 | `nt-shopify`    | Blocks writes to a live Shopify store                                                                                |
 | `nt-voice`      | Edits prose so it reads as written by a person                                                                       |
 | `nt-vendor`     | Third-party skills: `codebase-design`, `audit-codebase`, `improve-codebase-architecture`, `install-anti-slop`, `eli5` |
-| `wormhook`      | Blocks npm and PyPI supply-chain malware before it runs                                                              |
+| `wormhook`      | Blocks commands when files match a known supply-chain campaign, and warns on suspicious code                         |
 
 ## Turn plugins on per repo
 
@@ -73,7 +73,7 @@ Set these under `env` in `.claude/settings.json`:
 | -------------------- | -------------------------------------------------------------------------------------------------------- |
 | `NT_DEV_SKILL_NUDGE` | Unset blocks a PR or issue write once to name the skill. `strict` blocks until the skill is read. `off`  |
 | `NT_DEV_DASH_GUARD`  | Unset blocks a commit that adds a Unicode dash. `strict` also blocks the file write. `off`               |
-| `NT_DEV_BRIEF`       | Unset lists the `nt-dev` skills at session start. `off`                                                  |
+| `NT_DEV_BRIEF`       | Unset states the commit, PR, and issue conventions at session start. `off`                               |
 | `NT_SHOPIFY_GUARD`   | Unset blocks live writes. `off`                                                                          |
 | `NT_PM_CLIENT_DIR`   | The synced folder that holds `<client>/client-context.md`. Set it in user settings and never commit it   |
 
