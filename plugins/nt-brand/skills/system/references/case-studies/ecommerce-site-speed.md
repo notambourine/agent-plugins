@@ -1,16 +1,21 @@
-# Ecommerce site speed
+# Mobile pages went from 206 MB to 48 MB across the audit
 
 [[ecommerce]] [[site-speed]] [[lighthouse]]
 
-An ecommerce retailer, measured with Lighthouse before and after a site-speed
-release that went live on 30 September 2026.
+## Copy for publication
 
-- Pages are about 4x lighter: total mobile page weight across the audited pages
-  fell from 206 MB to 48 MB.
-- Mobile Largest Contentful Paint fell from 8.4 s to about 5 s.
-- Cumulative Layout Shift is zero on every audited page.
-- Cart LCP fell from 9.2 s to 6.2 s on mobile and from 2.0 s to 1.1 s on
-  desktop.
+Lighthouse tests before and after an ecommerce retailer's 30 September 2026
+release showed that the audited pages downloaded 77% less data on mobile. The
+largest visible element appeared in about 5 seconds, down from 8.4 seconds.
 
-Copy line:
-`Pages load 4x lighter, and mobile load time fell from 8.4 to 5 seconds.`
+## What Lighthouse measured
+
+Total page weight across the mobile tests fell from 206 MB to 48 MB, less than a
+quarter of the original total. Cumulative Layout Shift was zero on every audited
+page after the release.
+
+| Largest Contentful Paint | Before |     After |
+| ------------------------ | -----: | --------: |
+| Mobile                   |  8.4 s | About 5 s |
+| Cart on mobile           |  9.2 s |     6.2 s |
+| Cart on desktop          |  2.0 s |     1.1 s |

@@ -40,6 +40,7 @@
   --text-h3: var(--fs-h3);
   --text-h4: var(--fs-h4);
   --text-lede: var(--fs-lede);
+  --text-reading: var(--fs-reading);
   --text-small: var(--fs-small);
   --text-caption: var(--fs-caption);
   --text-display--line-height: var(--lh-display);

@@ -5,19 +5,30 @@ we work). Run `/nt-voice:human-voice` on anything clients or strangers see.
 
 ## Golden set
 
-Pick and combine these lines; write new copy in their register. The site owns
-where each one lives.
+### Headline options
+
+Our first choice is `We build software for people building companies.`
+
+Each of these alternatives can stand on its own.
+
+- `A little more engineering behind your ambitions.`
+- `A small engineering firm for people building big things.`
+- `A small company in the business of helping other companies grow.`
+
+Write for someone who already has plans for the business. Give their team credit
+for the work underway and be specific about where we can help.
+
+### Supporting copy
 
 - `NoTambourine · a boutique AI-native engineering agency`, or under the
   wordmark the eyebrow `Boutique AI-native engineering agency`
 - `We want you to keep hiring us because the last project paid off.`
-- `A skunkworks team that moves your numbers.`
-- `Senior engineers who join your team and lead delivery.`
+- `An engineering team of your own, for as long as you need one.`
+- `We learn a lot about your business by working on it.`
 - `Platform migrations, redesigns, site speed, and ongoing engineering.`
 - `Launch a product, automate routine work, or connect systems and data.`
-- `We plan each project around the business result it should produce.`
-- `Start a conversation`, linked to https://notambourine.com/tom
-- The headings in `doctrine/SOUL.md`
+- `We're comfortable working toward someone else's vision. We'll have plenty of opinions about how to get there.`
+- [Talk to Tom](https://notambourine.com/tom)
 
 ## Facts
 
@@ -29,27 +40,29 @@ where each one lives.
   conversation.
 - Draw proof from the white-labelled [case studies](case-studies/README.md).
 
-## Rules
+## Write for the person reading
 
-- Site copy says "you". A client deliverable's "we" is the client's organization
-  with us inside it. A proposal or SOW names the parties. Never write "I".
-- Back claims with client numbers, shared with permission. For an unnamed
-  client, state the metric, the comparison, and the measurement window.
-- Report status, facts, and what the numbers show. Never hand the client
-  instructions: no `Name an owner`, `Needed from you`, or `for your agreement`.
-- Bring direction that generates work, broad to narrow: the focus and its
-  evidence, the size of the effort, then how the work gets chosen. Never bring a
-  finished list of items to approve.
-- Use plain words. A term is the client's only when it comes from something they
-  wrote, said, or show on their own site; a name in the repo is not.
-- Say "platform", not a vendor, unless the reader runs on it.
-- Describe constraints without blaming whoever built the system.
-- Sentence case; uppercase only for pink eyebrows and deck footers. ASCII
-  punctuation; the interpunct separates name, role, and company.
+On the site, speak to "you". In a client report, "we" includes the client's
+team. Name both parties in proposals and statements of work. Avoid "I"
+throughout.
+
+Use the words the client uses in conversation, in writing or on their site. A
+folder name in a repository tells you very little about what they call a
+project. Say "platform" unless the reader uses the vendor's product. Explain the
+constraint without assigning blame.
+
+Give a recommendation the reader can weigh. "The cart takes six seconds to load.
+We have room for three changes in November. We'll choose them together, starting
+with the scripts." Leave out approval checklists and instructions to the client.
+
+Use the [case study rules](case-studies/README.md) for permission, anonymity and
+measurement details. Write headings in sentence case. Reserve uppercase for pink
+eyebrows and deck footers. Use ASCII punctuation except for the interpunct
+between name, role and company.
 
 ## Names
 
-- `NoTambourine` in every human-facing sentence.
+- Write the company name as `NoTambourine` in prose.
 - `notambourine` only in a path, URL, domain, GitHub org, npm name, or CSS
   class.
 - `NoTambourine LLC` at most twice per contract: the signature block and one

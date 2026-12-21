@@ -56,8 +56,7 @@ small        { font-size: var(--fs-caption); color: var(--fg3); }
                text-transform: uppercase; color: var(--accent-text);
                font-weight: var(--fw-semibold); font-family: var(--font-accent); }
 
-/* One pink word per headline. Hanken Grotesk ships a drawn italic, so
-   the emphasis gets both the accent and a real slant, never a faked skew. */
+/* Use the drawn italic for optional headline emphasis. */
 h1 em, h2 em, .display em { color: var(--accent-text); font-style: italic; }
 
 /* Pink, underlined links are for prose: pink and body grey share a luminance,

@@ -9,9 +9,9 @@ footer: Ecommerce retailer / Site speed review
 
 <p class="eyebrow">Site speed review</p>
 
-# pages that load _faster_
+# a _faster_ store on mobile
 
-What the September release changed, and where next quarter focuses.
+The cart still takes over six seconds. We'll start there next quarter.
 
 <p class="eyebrow">October 2026</p>
 
@@ -21,9 +21,9 @@ What the September release changed, and where next quarter focuses.
 
 <p class="eyebrow">Ecommerce retailer</p>
 
-## what we _looked at_
+## we tested the _12 busiest pages_ on phones
 
-The September release rebuilt how pages load on phones. We measured the twelve busiest pages before and after it.
+We compared how long the main content took to appear before and after the September release.
 
 We also followed first-time buyers by the month of their first order, to see whether they came back.
 
@@ -44,9 +44,9 @@ We also followed first-time buyers by the month of their first order, to see whe
 
 ## executive _summary_
 
-1. product pages load 40% faster on phones since the September release [Slide 4](#4)
-2. the cart is still the slowest page, and scripts are most of its wait [Slide 7](#7)
-3. next quarter focuses on the cart [Slide 9](#9)
+1. the main content on mobile product pages appears 3.4 seconds sooner [Slide 4](#4)
+2. the cart is still the slowest page, and third-party scripts take 2.4 seconds [Slide 7](#7)
+3. next quarter we'll work on the cart [Slide 9](#9)
 
 ---
 
@@ -54,14 +54,14 @@ We also followed first-time buyers by the month of their first order, to see whe
 
 <p class="eyebrow">01 / The release</p>
 
-## product pages load _40% faster_ on phones since the September release
+## shoppers see the main content _3.4 seconds sooner_ on phones
 
-The release cut what each page downloads to a quarter of what it was.
+Across the pages we tested, phones downloaded less than a quarter as much data.
 
 - **5.0 s**
-  product page load on mobile, down from 8.4 s
-- **4x**
-  less page weight, 206 MB to 48 MB across audited pages
+  mobile product page LCP, down from 8.4 s
+- **77%**
+  less data downloaded, 206 MB to 48 MB across audited pages
 - **10**
   of 12 audited pages got faster
 
@@ -73,7 +73,7 @@ The release cut what each page downloads to a quarter of what it was.
 
 <p class="eyebrow">01 / The release</p>
 
-## mobile load time, _by week_
+## time to show the main content on mobile, _by week_
 
 | Week   | Home  | **Product** | Cart  |
 | ------ | ----- | ----------- | ----- |
@@ -111,7 +111,7 @@ The release cut what each page downloads to a quarter of what it was.
 
 <p class="eyebrow">02 / The cart</p>
 
-## the cart is still _the slowest page_, and scripts are most of its wait
+## the cart is still _the slowest page_
 
 **What we believe:** the cart matters most because it is the last step before payment.
 
@@ -119,8 +119,8 @@ The release cut what each page downloads to a quarter of what it was.
   cart load on mobile, down from 9.2 s
 - **2.4 s**
   of that is spent waiting on third-party scripts
-- **1**
-  audited page still misses the 5.0 s budget
+- **5.0 s**
+  target for the cart on mobile
 
 <p class="eyebrow">Mobile cart, median of five runs, 13 October 2026</p>
 
@@ -130,7 +130,7 @@ The release cut what each page downloads to a quarter of what it was.
 
 <p class="eyebrow">02 / The cart</p>
 
-## what the cart _waits on_
+## _third-party scripts_ take the longest
 
 | What the cart waits on | Time on mobile |
 | ---------------------- | -------------- |
@@ -149,8 +149,8 @@ The release cut what each page downloads to a quarter of what it was.
 
 <p class="eyebrow">03 / Next quarter</p>
 
-## next quarter focuses on _the cart_
+## next quarter we'll work on _the cart_
 
-1. **Focus:** the cart, the slowest audited page and the last step before payment
-2. **Size:** one November release of three or four changes
-3. **How:** the changes get picked in a working session, scripts first
+1. The cart takes longest to load, just before customers pay.
+2. We have room for three or four changes in the November release.
+3. We'll choose them together, starting with third-party scripts.

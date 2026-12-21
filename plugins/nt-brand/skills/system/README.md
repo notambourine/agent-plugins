@@ -1,13 +1,15 @@
-# brand-kit
+# NoTambourine brand kit
 
-NoTambourine brand assets and guidance for design, decks, and copy. Use the
-stylesheets, fonts, and logo together. Read `SKILL.md` for the relevant
-guidance.
+Use this package for NoTambourine pages, presentations and printed documents.
+Start with the [installation instructions](#install-the-kit) or see the
+[guide to brand references](SKILL.md) for help with writing and design.
+
+## Choose the files you need
 
 | Link this             | To get                                                                                            |
 | --------------------- | ------------------------------------------------------------------------------------------------- |
-| `tokens.css`          | The whole system: the faces, every value, and styled bare HTML.                                   |
-| `vars.css`            | The values alone, for a surface with its own faces and base layer.                                |
+| `tokens.css`          | Fonts, design tokens and default HTML styles.                                                     |
+| `vars.css`            | Design tokens only. Use this if you supply your own fonts and base styles.                        |
 | `components.css`      | The page shell, `.nt-btn`, `.nt-card`, and the rest, all `var()`-based.                           |
 | `tailwind.css`        | `vars.css` plus a Tailwind v4 `@theme`, so a Tailwind surface needs no bridge.                    |
 | `examples/`           | Copyable HTML for every component and the page shell, a starter deck, and a deck shape catalogue. |
@@ -20,7 +22,22 @@ guidance.
 | `doc-standalone.css`  | `prose.css` and `print.css` with faces, tokens, and logo inlined, for document PDFs.              |
 | `doc-template.html`   | The pandoc template that wraps markdown for `doc-standalone.css`.                                 |
 | `logo/`               | The mark, the lockup, the icons, and the rasters cut from them.                                   |
-| `doctrine/`           | What the firm believes and how the team works, as the site publishes them.                        |
+| `doctrine/`           | Client commitments and internal working practices. The site publishes edited versions.            |
+
+## Build a page with the kit
+
+Load `tokens.css` before `components.css`. Add `prose.css` for articles.
+
+| To build        | Start with                                                                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Homepage        | [Hero](examples/hero.html) with the static lockup, a two-column introduction and one result. Insert the shipping board at the HTML comment when data is available. |
+| Project summary | [Engagement](examples/engagement.html). Copy the `.nt-result` figure by itself for a standalone comparison.                                                        |
+| Reading page    | [Prose](examples/prose.html). The `.nt-reading` wrapper sets the measure and type size. Tailwind projects can also use `text-reading`.                             |
+| Shipping board  | Add `.nt-board-intro` to the header above the heatmap. Keep the application's data and table markup.                                                               |
+
+The [visual guide](references/visual.md) explains how to use the components. The
+Storybook comparison at `/compare` includes design studies and a dated board
+snapshot. Neither ships in the npm package.
 
 ## Tokens and examples
 
@@ -63,7 +80,7 @@ half runs without it.
   viewBox, so ship and rasterize `lockup.svg`.
 - `logo/export/` is generated output: regenerate it, never retouch it.
 
-### Wire it up
+### Add icons to a page
 
 `logo/site.webmanifest` names its icons relative to itself, so it works wherever
 `logo/` is served as a unit.
@@ -75,7 +92,7 @@ half runs without it.
 <link rel="manifest" href="/logo/site.webmanifest" />
 ```
 
-## Consume it
+## Install the kit
 
 Install the package and import its stylesheets from `node_modules`. Keep copied
 assets tied to the installed version.
@@ -94,16 +111,16 @@ import "@notambourine/brand-kit/tokens.css";
 cp -R node_modules/@notambourine/brand-kit/{fonts,logo} public/
 ```
 
-`tokens.css` declares the `@font-face` rules and every `var()` the other two
-read, so load it first and serve `fonts/` beside it. The paths inside it are
-relative to the CSS file, so inlining it into a `<style>` block breaks the
-faces.
+`tokens.css` declares the `@font-face` rules and every `var()` the other
+stylesheets read, so load it first and serve `fonts/` beside it. The paths
+inside it are relative to the CSS file, so inlining it into a `<style>` block
+breaks the faces.
 
 ### With Tailwind or StyleX
 
-A Tailwind v4 surface imports `tailwind.css`. It carries `vars.css` and maps it
-onto Tailwind's theme names (`bg-page`, `text-fg-subtle`, `rounded-md`), so the
-surface writes no `@theme` of its own and `.theme-light` flips its utilities.
+For Tailwind v4, import `tailwind.css`. It carries `vars.css` and maps it onto
+Tailwind's theme names (`bg-page`, `text-fg-subtle`, `rounded-md`), so you can
+switch themes with `.theme-light` without writing your own `@theme`.
 
 ```css
 @import "tailwindcss";
@@ -111,8 +128,7 @@ surface writes no `@theme` of its own and `.theme-light` flips its utilities.
 @import "@notambourine/brand-kit/components.css" layer(components);
 ```
 
-A StyleX surface imports `vars.css` alone and writes `var()` against the
-semantic aliases.
+For StyleX, import `vars.css` alone. Read semantic aliases with `var()`.
 
 ```js
 import "@notambourine/brand-kit/vars.css";
@@ -127,27 +143,23 @@ which is why those two groups ship a `--nt-*` primitive under the alias: a
 Tailwind surface reads the primitive. StyleX hashes the names it generates and
 collides with neither.
 
-Two StyleX-specific traps. Bridging through `stylex.defineVars` breaks
-`.theme-light`, because StyleX declares those properties on `:root` and a custom
-property resolves where it is declared, so a `.theme-light` subtree still
-inherits the dark value; a raw `var()` string resolves at the element and themes
-correctly. And StyleX outranks the element styles in `elements.css` only while
-`useCSSLayers` is off - turn layers on and an unlayered `h1` wins, so import
-into a layer StyleX orders itself against:
+Use raw `var()` strings so each element reads its local theme. With
+`stylex.defineVars`, the browser resolves values on `:root`. Elements inside
+`.theme-light` can then inherit the dark value.
+
+If you enable `useCSSLayers`, unlayered rules such as the `h1` in `elements.css`
+take precedence over StyleX. Put the base styles in a layer:
 
 ```css
 @import "@notambourine/brand-kit/tokens.css" layer(base);
 ```
 
-Pin an exact version and bump it on purpose; a caret range moves the brand under
-a consumer with no diff to review.
+## Check upgrades in the consuming project
 
-## Gate a consumer
-
-A `var(--x)` that reads a token this repo stopped declaring falls through to its
-fallback and the page still renders, so a bump can go wrong quietly. Check three
-things in the consumer's CI: the font bytes hash against `fonts/`, every color
-is one this kit defines, and every `var()` reads a property it still declares.
+Pin an exact version so each upgrade gets a review. A removed token can go
+unnoticed when the browser uses a fallback. In CI, compare font hashes with the
+files in `fonts/`, check colors against the kit and verify that each `var()`
+still refers to a defined property.
 
 ## Release
 

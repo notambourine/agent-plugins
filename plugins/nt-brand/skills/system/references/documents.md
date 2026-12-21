@@ -1,12 +1,12 @@
 # Document guidance
 
-Use this for any PDF that is not a slide deck: a contract, a statement of work,
-a proposal, a report. Write plain Markdown and let `prose.css` give it
-structure; the visual rules list what each Markdown shape becomes.
+For a proposal, contract, statement of work or report, write the document in
+Markdown. The [visual rules](visual.md) show how lists, images and quotes will
+print.
 
-## Render
+## Give the document a title and reference number
 
-Open the Markdown with front matter naming the document and its ID:
+Start the file with this front matter.
 
 ```yaml
 ---
@@ -15,8 +15,9 @@ ref: NTB-CLI-SOW2
 ---
 ```
 
-Wrap the Markdown with the pandoc template and the self-contained sheet, then
-print it with Chrome:
+## Export the PDF
+
+Use pandoc to create a self-contained HTML file, then print it with Chrome.
 
 ```bash
 KIT=node_modules/@notambourine/brand-kit
@@ -40,20 +41,18 @@ pandoc <slug>.md -f gfm+yaml_metadata_block -s --embed-resources \
 - Chrome may refuse to launch in a sandboxed agent shell; rerun the print
   unsandboxed.
 
-## Content
+## Lay out the document
 
-- Title the H1 with both parties, so the client can place it among their
-  vendors, and the document's short name in pink:
-  `NoTambourine · Client (*SOW 2*)`. That is the H1's only pink; section heads
-  and bullets are pink on their own, so never emphasize inside an H2. Leave the
-  parties out of the body once the title names them.
-- Make the paragraph under the H1 the purpose; it prints as the lede. Put
-  references in a plain paragraph after it.
-- Use H2 for each section a reader will look for and H3 for the clauses under
-  it. A wall of bold paragraphs prints flat.
+- Start with `# NoTambourine · Client (*SOW 2*)`. Both parties appear in the
+  title. You can leave them out of the body. Only the short document name gets
+  emphasis.
+- State the purpose in the first paragraph. It prints in larger type. Put
+  references in the next paragraph.
+- Give each section an H2 and each clause an H3. The stylesheet colors H2s and
+  bullet markers pink automatically. Leave emphasis out of H2s.
 - Put fees and dates in a table and right-align money columns with `---:`. Put
   figures worth seeing first in stat cards.
-- Sign in a table: a header row of the parties, a `Name` row, then `Signature`
-  and `Date` rows with every cell after the label left empty. Empty rows print
-  as signing lines; never type underscores.
+- For signatures, put the parties in the table header. Add rows for `Name`,
+  `Signature` and `Date`. Leave the signature and date cells empty so the
+  stylesheet can draw the lines.
 - Follow the voice rules for anything a client signs or reads.

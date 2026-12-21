@@ -250,7 +250,7 @@
     }
   },
   "size": {
-    "$description": "Headings step by 1.333 from 18px, in rem, so a raised browser default scales the page. Small text has two sizes: 13px body and 12px caption. Comments give px at a 16px root.",
+    "$description": "Headings step by 1.333 from 18px, in rem, so a raised browser default scales the page. Reading pages have their own size so controls stay compact. Comments give px at a 16px root.",
     "$type": "dimension",
     "fs-display": {
       "$value": {
@@ -313,19 +313,24 @@
         "com.notambourine.tailwind": "text-lede"
       }
     },
+    "fs-reading": {
+      "$value": { "value": 0.9375, "unit": "rem" },
+      "$description": "15px for long-form reading on screen",
+      "$extensions": { "com.notambourine.tailwind": "text-reading" }
+    },
     "fs-body": {
       "$value": {
         "value": 0.8125,
         "unit": "rem"
       },
-      "$description": "13px: running text, labels, code. Mono reads technical small."
+      "$description": "13px for controls, short copy and code"
     },
     "fs-small": {
       "$value": {
         "value": 0.875,
         "unit": "rem"
       },
-      "$description": "14px: the large button",
+      "$description": "14px for introductions and large buttons",
       "$extensions": {
         "com.notambourine.tailwind": "text-small"
       }
