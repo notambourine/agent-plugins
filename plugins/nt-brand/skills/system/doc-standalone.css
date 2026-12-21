@@ -105,8 +105,9 @@
   --fs-h3: 1.5rem; /* 24px */
   --fs-h4: 1.125rem; /* 18px */
   --fs-lede: 1rem; /* 16px, the intro paragraph */
-  --fs-body: 0.8125rem; /* 13px: running text, labels, code. Mono reads technical small. */
-  --fs-small: 0.875rem; /* 14px: the large button */
+  --fs-reading: 0.9375rem; /* 15px for long-form reading on screen */
+  --fs-body: 0.8125rem; /* 13px for controls, short copy and code */
+  --fs-small: 0.875rem; /* 14px for introductions and large buttons */
   --fs-caption: 0.75rem; /* 12px: captions, badges, footer */
   --lh-display: 1.05;
   --lh-h: 1.15;
@@ -258,8 +259,7 @@ small        { font-size: var(--fs-caption); color: var(--fg3); }
                text-transform: uppercase; color: var(--accent-text);
                font-weight: var(--fw-semibold); font-family: var(--font-accent); }
 
-/* One pink word per headline. Hanken Grotesk ships a drawn italic, so
-   the emphasis gets both the accent and a real slant, never a faked skew. */
+/* Use the drawn italic for optional headline emphasis. */
 h1 em, h2 em, .display em { color: var(--accent-text); font-style: italic; }
 
 /* Pink, underlined links are for prose: pink and body grey share a luminance,
@@ -323,12 +323,17 @@ hr           { border: 0; border-top: 1px solid var(--line); margin: var(--sp-8)
 /* =========================================================
    NoTambourine: long-form documents
    ---------------------------------------------------------
-   Part of the golden set. Wrap rendered markdown in .nt-prose
-   and load vars.css (or tokens.css) on the page. Every length
-   is em or ch, so the container's font-size and line-height
-   are the only knobs: the golden set's body on screen, about
-   9.5pt and 1.5 on paper.
+   Wrap rendered Markdown in .nt-prose. The parent controls density:
+   .nt-reading on screen and .print-doc on paper.
    ========================================================= */
+
+.nt-reading {
+  width: min(100% - 2 * var(--gutter), 40rem);
+  margin-inline: auto;
+  padding-block: var(--sp-16);
+  font-size: var(--fs-reading);
+}
+.nt-reading > .nt-btn { margin-top: var(--sp-8); }
 
 .nt-prose {
   font-family: var(--font-body);

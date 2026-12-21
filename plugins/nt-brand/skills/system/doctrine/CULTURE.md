@@ -1,66 +1,84 @@
-# NoTambourine's culture: how we _work_
+# How we _work_ at NoTambourine
 
-These are our defaults for deciding what to do on an engagement.
+When a client asks us to rebuild the homepage, the homepage is your
+responsibility. That includes figuring out what nobody thought to put in the
+ticket.
 
-## Write the work down
+## Spend the time doing the work
 
-Decisions travel through pull requests, issues, preview links, and runbooks. Put
-context where someone can find and challenge it. A call can move a decision;
-write down what it decided.
+Consider two ways to spend 160 hours on a project.
 
-## Make the call and roll forward
+One team spends 140 hours figuring out what to build, designing it, estimating
+it, coordinating it and reporting on it. An engineer spends the remaining 20
+hours building it.
 
-Recommend and act instead of asking and waiting. Two forms:
+Give a senior engineer the same 160 hours. They'll spend some of that time
+figuring out what to build. They'll talk to people, try things, change their
+mind and occasionally write something they'll throw away.
 
-- UNODIR: "Doing XYZ unless otherwise directed."
-- Veto: "Doing XYZ. Tell me if I should do ABC instead."
+They can get quite a bit wrong and still come out ahead.
 
-"Did XYZ" beats "should I do ABC or XYZ?" even when some calls need rework;
-waiting costs more. If four tries cost one wait, being right one time in four
-breaks even, and each miss shows where the ticket was unclear. Ship and fix
-forward: a follow-up costs a fraction of the change, and a held pull request
-stalls all of it. Ask for help when a constraint is real, not for permission to
-start. This autonomy works because the hiring bar, scope, and feedback are
-explicit.
+That's the bet we've made with the company. It's why we're particular about who
+we hire. Each of us leads work directly with the client and uses AI throughout
+the job. That goes for the people running the company too. Read the work
+yourself before you weigh in.
 
-Slow down for one-way doors. If you cannot undo it in an hour, ask, review, and
-test first: data migrations, auth and permissions, billing and payments, and
-public launches.
+## Start with something you can finish
 
-Seniors own epics, not tickets. Take an epic as the client framed it, drive it
-with UNODIR and Veto, and hand off only when someone else has to act.
+Someone may have spent months getting the business to agree on the direction
+you've just been introduced to. Find out what they know before you reopen a
+decision.
 
-When someone asks for more analysis, review, or testing, state the cost first:
-the days, the people, and the work it delays. Asking costs a sentence and
-answering can cost someone else days. The extra confidence protects one
-decision, and the whole team pays for the slowdown. Then they decide.
+Take the epic as the client described it. Pick a small change you can get into
+production while you're getting acquainted. You'll learn who knows the system,
+how reviews work and where a release can get stuck.
 
-Name stalled work in the channel where the decision lives. Not deciding is also
-a decision. A failed approval is blamed on whoever approved it and a delay on no
-one, so nobody records what the delay cost. Parked work is not free either:
-every blocked ticket raises lead time for the rest.
+Use the client's process. If there isn't one, it's your job to give the work
+enough structure to keep moving. Follow it through until someone else has to
+act. When every change waits on the same review, find out what it catches and
+whether there's a quicker way to catch it.
 
-## Join the client's process
+## Make the call when you can undo it
 
-We join the client's process instead of installing our own. Ceremonies and gates
-stay only if they catch a real risk or improve a decision. Faster coding speeds
-up one step of a ticket, so most of the time left to save sits in the handoffs
-between people. Talk to a person instead of sending a report nobody reads.
-Report status per epic in the client's terms: "homepage halfway, no blockers,
-Thursday," not "merged #1392." If the client has no process, our seniors carry
-one. Measure progress in value delivered, not points estimated.
+Within the agreed scope, use your judgment. Here are two ways to tell people
+what you have in mind.
 
-## Hire engineers who own delivery
+- UNODIR (unless otherwise directed). "We're going ahead with the homepage
+  unless we hear otherwise."
+- Veto. "We're starting with the homepage. Let us know if the cart should go
+  first."
 
-Each engineer owns delivery and uses AI at every stage of it. We don't build
-pods around a coordinator. Leaders stay hands-on: they read the work itself and
-weigh tradeoffs from evidence.
+If you can try four things in the time it takes to get an answer, you only have
+to be right once to break even. Keep changes small enough to correct in a
+follow-up. Ask for help as soon as you hit a real constraint.
 
-## Write down what went wrong
+If you can't undo a change in an hour, ask first, get a review and test it. Take
+that same care with data migrations, sign-in and permissions, billing and
+payments, and public launches.
 
-Postmortems, playbooks, and corrections are part of the work. Record recurring
-patterns where the next engineer will find them. An error that was written down
-and examined costs less the next time. We reward honest accounts of what failed
-and what changed.
+## Tell people what the wait costs
 
-[Read what NoTambourine believes](SOUL.md).
+When somebody asks for another round of analysis, tell them who it'll take, how
+long and what slips. "We can get you a better answer by Friday if both engineers
+spend tomorrow on it. That pushes the launch to Tuesday."
+
+Now they can decide whether it's worth it. If the decision stalls, put the cost
+of waiting in the same thread. It's easy to find the person who approved a bad
+release. Try finding the person responsible for the three weeks nobody made a
+decision.
+
+## Write down what the next person will need
+
+Give one update per epic in the client's terms. "Homepage is halfway done. No
+blockers. Still on for Thursday." A link to the preview helps. A tally of story
+points doesn't.
+
+Sometimes a call settles a question faster. Put the decision and the reason in
+the issue or pull request afterward, where someone can find it and disagree with
+you.
+
+Be generous with the details of your own mistakes. We value an honest
+postmortem. If the next engineer could run into the same problem, put the fix in
+the playbook they'll be using.
+
+[What clients can expect from us](SOUL.md)

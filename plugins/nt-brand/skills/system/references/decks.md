@@ -1,17 +1,47 @@
 # Deck guidance
 
-Start from `examples/deck.md`, the recommended deck. `examples/deck-shapes.md`
-shows every shape below. Both render as is.
+Start with the [sample deck](../examples/deck.md). The
+[layout catalogue](../examples/deck-shapes.md) demonstrates each slide type.
+Both files render as written. Keep the catalogue for reference.
 
-Explain the client's system with typographic concept diagrams built from brand
-tokens. Do not substitute photography or icons for a chart.
+## Decide what the deck needs to establish
 
-Use this slide grammar: numbered eyebrow, lowercase display headline with the
-word or phrase it turns on emphasized, short body or concept diagram, source
-sublabel, running footer. Use `.eyebrow` for both labels and write them in
-sentence case. The theme uppercases the first in pink and turns a later one into
-a muted source note pinned above the footer. Content slides anchor to the top so
-headlines hold their position; only the cover, dividers, and quotes center.
+Before drafting slides, send the principal three to five possible claims in
+chat. For each, explain what changed, what might account for it and where the
+evidence is weakest. Develop only the claims the principal approves. If the deck
+has two purposes, split it.
+
+Check other explanations before attributing a change to the work. Did the mix of
+customers change? Are the periods comparable? Check seasonality, sample size and
+how much time has passed.
+
+## Give each finding a section
+
+1. Open with a cover. On the second slide, say what you measured, who prepared
+   the analysis, when and with which sources.
+2. Link each summary card to the section that supports it. A reader who stops at
+   the summary should still know the findings.
+3. Open each section with the finding, a sentence explaining it and the key
+   figures. Show those figures once more in the supporting table. Label the
+   table with the measure, group and period.
+4. Close with a recommendation. Explain where to start and why, how much work
+   fits and how you'll choose it. Leave individual tasks for that discussion.
+
+Keep the stronger slide when two make the same point. Reserve dividers for the
+appendix. Use the layout that best shows the comparison.
+
+## Write slides for the room
+
+Use a numbered eyebrow and a lowercase headline. Emphasize the phrase that
+matters most. A label can stand alone. Keep the metric and unit in the source
+line so the headline reads naturally.
+
+Use a short paragraph or draw a diagram with type and brand tokens to explain a
+system. Use charts for data. Keep the running footer.
+
+Write both labels in sentence case with `.eyebrow`. The theme capitalizes the
+first in pink and places the second above the footer as a muted source note.
+Content starts at the top except on covers, dividers and quote slides.
 
 ## Render
 
@@ -45,42 +75,6 @@ page. The theme reads the document root; its color fallbacks do not provide font
 faces or logo data. Do not mistake a deck that renders for one whose assets
 loaded.
 
-## Agree the cases first
-
-- Before any slide exists, propose three to five cases in chat. Give each its
-  claim, what drives it, and its weakest point. Build only what the principal
-  approves; approval is room to deepen a case, never to add one.
-- Split a deck that serves two purposes into two decks.
-- State a claim as a change and what drove it. Treat it as unearned until
-  something other than that driver is ruled out: mix, season, sample size, a
-  period too young to read.
-
-## Order the deck as a case
-
-`examples/deck.md` is the deck to copy. `examples/deck-shapes.md` is the
-catalogue, one slide a shape, and is not a deck to send.
-
-1. Cover.
-2. Stage: what was looked at, with who prepared it, the period, the source, and
-   the figures that anchor the rest.
-3. Summary: the approved claims as cards, each linked to its section. The
-   presenter jumps from here; the reader who was not in the room stops here.
-4. A section per claim: an opener carrying the claim, one sentence on how it
-   came about, and its figures, then the tables behind it.
-5. Close.
-
-- Use the fewest slides that carry the meeting.
-- Make each point on one slide. Two slides with the same takeaway are one slide;
-  keep the shape that shows it best.
-- Show a figure on its opener and once in the table behind it, nowhere else.
-- Pick a shape because the content has its structure, never to vary the deck.
-- Keep dividers for an appendix; an opener starts a section.
-- Close on direction that generates work, never on a finished list of items. A
-  list of five tests gets picked apart line by line; a focus, a size, and a way
-  of choosing get settled in order and start the work.
-- Write for the reader in the room: plain words in the headline, the metric's
-  name and unit in the sublabel.
-
 ## Shapes
 
 Front matter sets `marp: true`, `theme: nt`, `paginate: true`, and a `footer:`
@@ -94,7 +88,7 @@ client's deck names the client and the tools they run on. Separate slides with
 | Stage   | `stage`   | Always, second.                                            | H2, one or two paragraphs, then bullets of `**Label**` and its value on the next line: prepared by, period, source, anchors.                        |
 | Summary | `summary` | Always, third.                                             | An ordered list of two to four claims, each ending in a link to its section: `[Slide 6](#6)`.                                                       |
 | Opener  | `opener`  | A section starts.                                          | Add it to `stats`: the claim as H2, one sentence on how it came about, then the figures. Alone, it marks a section's first slide.                   |
-| Break   | `divider` | A section starts in a deck long enough to need sections.   | Numbered eyebrow and an H1 naming the section.                                                                                                      |
+| Break   | `divider` | The appendix begins.                                       | Numbered eyebrow and an H1 naming the section.                                                                                                      |
 | Point   | none      | One claim needs its reason or a short list.                | Eyebrow, H2, at most two sentences or five bullets.                                                                                                 |
 | Stats   | `stats`   | Two to six figures are the finding.                        | Bullets, each `**figure**` then the label. Five or six wrap to two rows of three.                                                                   |
 | List    | `split`   | Five or six short items would overflow one column.         | Short bullets; the theme sets them in two columns.                                                                                                  |
@@ -139,17 +133,12 @@ For print, set `class: theme-light` in the front matter. A `_class` directive
 replaces the global class, so write `_class: lead theme-light` on that deck's
 cover.
 
-## Content
+## Edit slide copy
 
-- Put a claim on a summary card or a section opener. Title a supporting table
-  for what it holds: the measure, the group, the period.
-- Never write a slide about the deck: no agenda, no counted headline such as
-  "four things to look at", no "what the numbers say", no slide for the method
-  such as "three windows, read separately", no pointer such as "what launch
-  subscribers show next". Let the dates and labels on each slide carry the
-  structure.
-- Emphasize the word or phrase the slide turns on. It need not come last, and a
-  label may go without.
+Cut slides that describe the presentation itself. Readers can follow the
+argument from the summary links, dates and section labels. Put measurement
+details beside the evidence they explain.
+
 - Mark what is believed apart from what the numbers show: start the sentence
   `**What we believe:**`.
 - Name a test by the kind of change, "headline and copy", never the change
@@ -175,10 +164,11 @@ is not a waiver.
   slides and report what each claims, whether its cells support that, and which
   words need explaining. Carry its findings forward by hand; never rerun it on
   later drafts.
-- Weigh its advice against the brief. It asks for instructions to the client and
-  for causes the deck was never asked to find, and it misreads small type.
+- Check the review against the brief and inspect any small type the reviewer may
+  have misread. Keep instructions to the client and unsupported explanations out
+  of the deck.
 - On any deck a client sees, run `/nt-voice:human-voice` on the slide copy.
 
 Keep the running lockup so an exported PDF identifies itself. A full-bleed
-`![bg]` slide hides corner furniture, including that lockup; account for the
-loss when choosing that layout. Never retype the brand name in display type.
+`![bg]` slide hides the lockup and other corner elements. Choose the layout with
+that in mind. Never retype the brand name in display type.

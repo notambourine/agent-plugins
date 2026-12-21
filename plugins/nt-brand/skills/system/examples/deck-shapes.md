@@ -9,9 +9,9 @@ footer: Ecommerce retailer / Shape catalogue
 
 <p class="eyebrow">Cover / class lead</p>
 
-# every slide _shape_, once
+# choosing a _slide layout_
 
-Each headline says when to reach for the shape. A deck uses a few of them.
+Pick the layout that makes your point easiest to see.
 
 <p class="eyebrow">October 2026</p>
 
@@ -21,11 +21,11 @@ Each headline says when to reach for the shape. A deck uses a few of them.
 
 <p class="eyebrow">Stage / class stage</p>
 
-## what was looked at, and _on what terms_
+## explain _what you measured_
 
-The statement sits on the left: what changed, and what was measured against what.
+Say what changed and what you compared it with.
 
-The rail beside it carries the facts every later slide leans on.
+Put dates, sources and sample size alongside the introduction.
 
 - **Prepared by**
   NoTambourine, October 2026
@@ -42,11 +42,11 @@ The rail beside it carries the facts every later slide leans on.
 
 <p class="eyebrow">Summary / class summary</p>
 
-## the claims, each _linked_ to its section
+## _link_ each finding to its evidence
 
-1. product pages load 40% faster on phones since the September release [Slide 5](#5)
-2. the cart is still the slowest page, and scripts are most of its wait [Slide 5](#5)
-3. next quarter focuses on the cart [Slide 5](#5)
+1. the main content on mobile product pages appears 3.4 seconds sooner [Slide 4](#4)
+2. the cart is still the slowest page, and third-party scripts take 2.4 seconds [Slide 13](#13)
+3. next quarter we'll work on the cart [Slide 20](#20)
 
 ---
 
@@ -54,14 +54,14 @@ The rail beside it carries the facts every later slide leans on.
 
 <p class="eyebrow">Opener / class stats opener</p>
 
-## a section opens on _its claim_
+## open with _what changed_
 
-One sentence says how it came about.
+Use one sentence to explain why.
 
 - **5.0 s**
-  product page load on mobile, down from 8.4 s
-- **4x**
-  less page weight, 206 MB to 48 MB
+  until the main content appears on mobile product pages, down from 8.4 s
+- **77%**
+  less data downloaded, 206 MB to 48 MB
 - **10**
   of 12 audited pages got faster
 
@@ -73,7 +73,7 @@ One sentence says how it came about.
 
 <p class="eyebrow">Break / class divider</p>
 
-# a section _starts_
+# _appendix_
 
 ---
 
@@ -91,12 +91,12 @@ Cart load time fell from 9.2 s to 6.2 s on mobile. It is still the slowest audit
 
 <p class="eyebrow">Stats / class stats</p>
 
-## two to four figures _are_ the finding
+## show up to _four figures_ in a row
 
-- **4x**
-  less page weight, 206 MB to 48 MB across audited pages
+- **77%**
+  less data downloaded, 206 MB to 48 MB across audited pages
 - **5.0 s**
-  product page load on mobile, down from 8.4 s
+  until the main content appears on mobile product pages, down from 8.4 s
 - **0**
   layout shift on every audited page
 
@@ -110,8 +110,8 @@ Cart load time fell from 9.2 s to 6.2 s on mobile. It is still the slowest audit
 
 ## five or six figures wrap to _two_ rows
 
-- **4x**
-  less page weight, 206 MB to 48 MB
+- **77%**
+  less data downloaded, 206 MB to 48 MB
 - **5.0 s**
   product page load, <span class="down good">-40.5%</span> from 8.4 s
 - **0**
@@ -120,8 +120,8 @@ Cart load time fell from 9.2 s to 6.2 s on mobile. It is still the slowest audit
   of 12 audited pages got faster
 - **8**
   pages inside the 5.0 s budget
-- **1**
-  page still fails: the cart at 6.2 s
+- **4**
+  pages over budget, including the cart at 6.2 s
 
 <p class="eyebrow">Lighthouse mobile, before and after 30 September 2026</p>
 
@@ -144,7 +144,7 @@ Cart load time fell from 9.2 s to 6.2 s on mobile. It is still the slowest audit
 
 <p class="eyebrow">Table / no class</p>
 
-## up to five rows, _compared_
+## compare up to _five rows_
 
 | Page       | Mobile load before | Mobile load after |
 | ---------- | ------------------ | ----------------- |
@@ -161,7 +161,7 @@ Cart load time fell from 9.2 s to 6.2 s on mobile. It is still the slowest audit
 
 <p class="eyebrow">Data / class dense</p>
 
-## every row, up to _twelve_
+## show up to _twelve rows_ of detail
 
 | Page                                                                          | LCP before | LCP after |                                Change | Budget                               |
 | ----------------------------------------------------------------------------- | ---------: | --------: | ------------------------------------: | ------------------------------------ |
@@ -296,8 +296,8 @@ _The same check, as the reviewer sees it._
 
 <p class="eyebrow">Close / no class</p>
 
-## end on direction, broad to _narrow_
+## explain _where to start_ and why
 
-1. **Focus:** the cart, the slowest audited page and the last step before payment
-2. **Size:** one November release of three or four changes
-3. **How:** the changes get picked in a working session, scripts first
+1. The cart takes longest to load, just before customers pay.
+2. We have room for three or four changes in the November release.
+3. We'll choose them together, starting with third-party scripts.

@@ -76,8 +76,9 @@
   --fs-h3: 1.5rem; /* 24px */
   --fs-h4: 1.125rem; /* 18px */
   --fs-lede: 1rem; /* 16px, the intro paragraph */
-  --fs-body: 0.8125rem; /* 13px: running text, labels, code. Mono reads technical small. */
-  --fs-small: 0.875rem; /* 14px: the large button */
+  --fs-reading: 0.9375rem; /* 15px for long-form reading on screen */
+  --fs-body: 0.8125rem; /* 13px for controls, short copy and code */
+  --fs-small: 0.875rem; /* 14px for introductions and large buttons */
   --fs-caption: 0.75rem; /* 12px: captions, badges, footer */
   --lh-display: 1.05;
   --lh-h: 1.15;

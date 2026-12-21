@@ -1,22 +1,27 @@
-# Ecommerce redesign launch
+# More mobile visitors added an item to their cart after the redesign
 
 [[ecommerce]] [[redesign]] [[platform-migration]] [[ga4]]
 
-An ecommerce retailer moved to a new platform with a redesigned site on 15
-September 2026. Read: the first 17 days (15 September to 1 October) against the
-same weekdays averaged over the four weeks before launch. Sources: the order
-feed and GA4.
+An ecommerce retailer launched a redesigned site on a new platform on 15
+September 2026. Phones accounted for three quarters of traffic.
 
-- Orders rose 42% and revenue 40% over the baseline.
-- Orders ran 8% ahead of the same weekdays of 2025, after trailing them by 27%
-  the week before launch.
-- Mobile, three quarters of traffic: sessions rose 10%, engagement rate went
-  from 59.0% to 70.4%, add-to-cart rate from 5.9% to 8.1% (+38%), and conversion
-  rate from 1.87% to 2.19% (+17%).
+## Copy for publication
 
-Cite the mobile rates as the redesign's effect. Paid shopping spend roughly
-doubled from the second week, so order and channel volume carry that spend too.
-Quote percentages only; the order and revenue counts identify the client.
+In the first 17 days after launch, the retailer's mobile add-to-cart rate rose
+from 5.9% to 8.1%. Mobile conversion rose from 1.87% to 2.19%. GA4 compares 15
+September through 1 October 2026 with the average for the same weekdays in the
+four weeks before launch.
 
-Copy line:
-`After our most recent redesign launched, mobile add-to-cart rose 38% and conversion 17%.`
+## How to read the figures
+
+Those are relative increases of 38% and 17%. Mobile sessions rose 10%, and the
+engagement rate went from 59.0% to 70.4%.
+
+The order feed showed 42% more orders and 40% more revenue against the prelaunch
+baseline. Orders were 8% ahead of the same weekdays in 2025. The week before
+launch, they had been 27% behind.
+
+Paid shopping spend roughly doubled starting in the second week. Lead with the
+mobile rates. The comparison can't tell us how much of the increase in orders or
+channel traffic came from the redesign. Publish percentages only. The order and
+revenue totals could identify the retailer.

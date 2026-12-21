@@ -9,11 +9,8 @@
 /* Three faces, three jobs. Nunito is the wordmark only, so the
    lockup matches the rounded geometric sans in the raster logo.
    Hanken Grotesk carries headings. JetBrains Mono carries running
-   text, labels, buttons, and code: one mono, since two at 13px sit
-   too close to contrast and too far apart to match, and it has the
-   weight axis the labels need. Monospace body is the
-   technical-practitioner signal and it outranks type-system
-   uniformity.
+   text, labels, buttons, and code. The reading size changes
+   independently so long articles can use the same face as controls.
 
    Self-hosted, never a Google Fonts link: that leaks the visited
    URL to Google as a Referer, which is why the site deleted its

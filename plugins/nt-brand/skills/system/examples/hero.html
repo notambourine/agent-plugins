@@ -1,19 +1,70 @@
-<!-- The home hero: the lockup is the h1, the tagline an h2 at h3 size. -->
-<section class="nt-section" style="border-top: 0; text-align: center">
-  <div class="nt-stack" style="--gap: var(--sp-8); align-items: center">
-    <h1 style="width: 100%; max-width: 900px">
-      <span class="nt-sr-only">NoTambourine</span>
-      <img src="/logo/lockup.svg" alt="" style="width: 88%" />
-    </h1>
-    <div class="nt-stack" style="--gap: var(--sp-2); align-items: center">
+<section class="nt-home" aria-label="Introduction">
+  <h1>
+    <img
+      class="nt-home__lockup"
+      src="/logo/lockup.svg"
+      alt="NoTambourine"
+      width="465"
+      height="136"
+    />
+  </h1>
+  <!-- Shipping board -->
+  <div class="nt-intro">
+    <div class="nt-intro__copy">
       <p class="eyebrow">Boutique AI-native engineering agency</p>
-      <h2 style="font-size: var(--fs-h3)">
-        A skunkworks team that moves your <em>numbers</em>.
-      </h2>
+      <h2>We build software for people building companies.</h2>
+      <p>
+        We're a small group of senior engineers who join your team for as long
+        as you need us.
+      </p>
+      <p>Platform migrations, redesigns, site speed and ongoing engineering.</p>
+      <a
+        class="nt-btn nt-btn--primary nt-btn--lg"
+        href="https://notambourine.com/tom"
+        target="_blank"
+        rel="noopener"
+        >Talk to Tom</a
+      >
     </div>
-    <p class="lede nt-measure">
-      Platform migrations, redesigns, site speed, and ongoing engineering. We
-      plan each project around the business result it should produce.
-    </p>
+    <aside class="nt-engagement" aria-label="Recent work">
+      <p class="eyebrow">Recent work</p>
+      <figure class="nt-result">
+        <figcaption>Mobile shopping after a redesign</figcaption>
+        <dl>
+          <div>
+            <dt>Add-to-cart rate</dt>
+            <dd>
+              5.9% <span aria-hidden="true">→</span
+              ><span class="nt-sr-only">to </span> 8.1%
+            </dd>
+          </div>
+          <div>
+            <dt>Conversion rate</dt>
+            <dd>
+              1.87% <span aria-hidden="true">→</span
+              ><span class="nt-sr-only">to </span> 2.19%
+            </dd>
+          </div>
+        </dl>
+        <p>
+          GA4 · 15 September to 1 October 2026, compared with the same weekdays
+          in the four weeks before launch.
+        </p>
+      </figure>
+      <details>
+        <summary>About the redesign</summary>
+        <p>
+          An ecommerce retailer moved to a new platform. Phones accounted for
+          three quarters of visits. Paid shopping spend roughly doubled in the
+          second week, so we can't attribute the increase in orders to the
+          redesign alone.
+        </p>
+      </details>
+    </aside>
+  </div>
+  <div class="nt-strip">
+    <span>The people you meet do the work</span>
+    <span>You keep what we build</span>
+    <a href="/beliefs">What we believe →</a>
   </div>
 </section>
