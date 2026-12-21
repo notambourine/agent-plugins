@@ -7,15 +7,24 @@ argument-hint: "[pr-number ...]"
 
 # Merge deps
 
-Get each open Dependabot PR merged, using judgment on what the upgrade means for this
-repo. Read the changelog against how the repo uses the dependency, then decide:
+The user has opened this repo and asked you to handle its Dependabot PRs. You own the
+diligence on them. Nobody else will read the release notes, and nobody else will check
+them against what this repo does with the dependency. Dependabot knows a version moved;
+what that means here is yours to find out and answer for.
 
-- **Should we update?** Lean yes. Hold one only for a reason found in that reading.
-- **What has to happen?** Make any change the upgrade requires on the PR's branch.
-- **Does it need a decision first?** If the upgrade forces a real choice, ask before
-  merging, with options reasoned from what the repo needs rather than the changelog's menu.
-- **Is CI red?** Fix what the bump broke on the same branch.
-- **Any fast follows?** After merging, offer what the new version makes possible or
-  obsolete here as options, including doing nothing.
+So for each PR, learn what changed upstream between the two versions, then find where and
+how the repo relies on it, including the paths its tests do not reach. Most bumps touch
+nothing the repo uses, and being able to say so with evidence is the job done well.
 
-Ask through `AskUserQuestion`.
+This is a recurring chore that starts cold every time, in whatever repo it is run. Take
+nothing about the stack, the checks, or earlier upgrades as known. The repo and its PRs
+are the record.
+
+The aim is every PR merged, so lean toward updating and hold one only for a reason your
+reading turned up. If the upgrade requires a change, or the bump turned CI red, fix it on
+the PR's own branch. If it forces a real choice, ask before merging, with options reasoned
+from what the repo needs. After merging, offer what the new version makes possible or
+obsolete here as options, doing nothing among them. Ask through `AskUserQuestion`.
+
+Report what you read and concluded for each PR, since the user is relying on your audit
+in place of their own.
