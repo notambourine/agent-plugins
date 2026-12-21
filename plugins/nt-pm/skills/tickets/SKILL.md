@@ -2,7 +2,6 @@
 name: tickets
 description: Turn meeting notes into GitHub issues an implementer can build from, checked against open issues first. Use after a client or internal meeting when asked to file or draft tickets from its notes.
 argument-hint: "[meeting title | today | yesterday | YYYY-MM-DD]"
-disable-model-invocation: true
 ---
 
 # Tickets
@@ -36,7 +35,7 @@ in the words a reporter would use. When an open issue covers the same work, draf
 comment that adds what the meeting decided, and leave its body alone. Never close,
 retitle, relabel, or reassign an existing issue.
 
-Only a person starts this skill. Show every draft with its match and ask what to change
+Never run this skill from a schedule or a loop. Show every draft with its match and ask what to change
 before asking which to file. Apply each correction to the drafts, then record it so the
 next run keeps it. One about this client goes in the context body under Conventions, per
 [../../client-config.md](../../client-config.md#body). One that would hold for any client
