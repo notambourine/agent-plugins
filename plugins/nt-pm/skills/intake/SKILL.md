@@ -22,7 +22,7 @@ only to the client context file.
 4. Collect, newest first, scoped to the client's `domains` and channels:
    - Slack internal: team threads, open questions, and decisions in progress.
    - Slack external: client asks, approvals, and what the client already knows.
-   - Granola: notes from the client's recent calls.
+   - Granola: notes from the client's recent calls, and from `sources.granola_folder`.
    - Drive: recently changed docs in `sources.drive`.
    - Gmail: only with `sources.email: true`; threads with the client's domains.
    - GitHub: open issues and PRs in `sources.github`.
