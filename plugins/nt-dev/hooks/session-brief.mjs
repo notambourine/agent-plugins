@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-/* Keep low-use nt-dev skills discoverable without repeating routing prose in every
-   description. Emit only in repos, where every named skill can act. */
+/* State the house conventions a session needs before it writes a commit, PR, or issue.
+   Emit only in repos, where those skills can act. */
 import { brief, pass, rawPayload, repoRoot } from './lib/hook.mjs';
 
 if ((process.env.NT_DEV_BRIEF ?? '').trim().toLowerCase() === 'off') pass();
@@ -11,13 +11,11 @@ if (!payload) pass();
 const cwd = typeof payload.cwd === 'string' && payload.cwd ? payload.cwd : process.cwd();
 if (!repoRoot(cwd)) pass();
 
-/* Descriptions already state outcomes. This brief carries only shared conventions and
-   publication limits. */
+/* Never list the other skills here: the harness already lists them, and a second list goes
+   stale when one is added. */
 brief(
-  'Use nt-dev skills by name in this repo. /nt-dev:commit writes `scope: description` ' +
-    'subjects instead of Conventional Commits. /nt-dev:pr and /nt-dev:issue use the repo ' +
-    'template, default to drafts, and never publish without a request. /nt-dev:recall ' +
-    'recovers prior-session context. /nt-dev:cleanup audits checked-in context and Claude ' +
-    'config. /nt-dev:eod-update drafts the Slack end-of-day note. /nt-dev:eow-update drafts ' +
-    'the end-of-week client update with its pictures.',
+  'Write commits, pull requests, and issues with /nt-dev:commit, /nt-dev:pr, and ' +
+    '/nt-dev:issue. Commit subjects are `scope: description`, not Conventional Commits, ' +
+    'unless this repo documents or enforces its own format. Pull requests and issues use ' +
+    'the repo template, default to drafts, and are never published without a request.',
 );
