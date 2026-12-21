@@ -9,15 +9,15 @@ argument-hint: "[meeting title | today | yesterday | YYYY-MM-DD | YYYY-MM-DD..YY
 File the buildable work a meeting produced, so an implementer who was not there can pick
 it up.
 
-Run `intake` for phase `tickets`. It needs `sources.github`, and `gh` or the GitHub
-connector. When the context has no `sources.granola_folder` or `sources.github_project`,
+Run `intake` for phase `tickets`. It needs `sources.github` and some way to write GitHub
+issues, whether the `gh` CLI or a connector. When the context has no `sources.granola_folder` or `sources.github_project`,
 offer to record them before going on.
 
 Pick the meetings:
 
 - A title or date the user gave. If several meetings match a title, list them and ask.
 - Otherwise, with `sources.granola_folder`, every meeting in that folder from the last 7
-  days. Pass the folder id to the Granola connector and never look a folder up by name.
+  days. Select the folder by its id and never by name, since names repeat.
 - Otherwise the client's most recent call that has ended.
 
 State the resolved scope in one line first. Check the ledger per

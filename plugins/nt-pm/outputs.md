@@ -12,7 +12,7 @@ write carries a ledger key; see [ledger.md](ledger.md).
 | `drive`          | A Google Doc in `sources.drive`                          | Google Drive connector                         |
 | `pdf`            | A branded document PDF; see [Documents](#documents)      | `nt-brand`, `pandoc`, and Chrome               |
 | `deck`           | A Marp deck and its PDF; see [Decks](#decks)             | `nt-brand`, marp-cli through `npx`, and Chrome |
-| `github`         | Issues in `sources.github`, per [tickets.md](tickets.md) | `gh` CLI, or the GitHub connector in the cloud |
+| `github`         | Issues in `sources.github`, per [tickets.md](tickets.md) | `gh` CLI or a GitHub connector                 |
 | `chat`           | The text, returned in the conversation and written nowhere | none                                         |
 
 ## Approval

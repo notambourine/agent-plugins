@@ -3,6 +3,11 @@
 `tickets` and the `github` target of `follow-up` file issues by these rules. Every issue
 lands in `sources.github` and carries a ledger key; see [ledger.md](ledger.md).
 
+Reach GitHub and the notes through whatever this session has: the `gh` CLI, a GitHub
+connector, a Granola connector, or notes the user pastes. This contract names outcomes
+and leaves the calls to you. When the session's access cannot do a step, such as setting
+a board status, do the rest and report the step as not done.
+
 ## What becomes a ticket
 
 One ticket per piece of buildable work: a code, design, content, or configuration change
@@ -53,18 +58,11 @@ target repo's committed issue template when it has one. Without one, use:
 
 ### Affected files
 
-List files only when the current repo's `origin` is `sources.github`. Read the default
-branch and never the working tree. Never check out, pull, or stash.
-
-```bash
-git fetch --quiet origin
-git symbolic-ref --short refs/remotes/origin/HEAD
-git grep -il -E "<terms>" origin/<branch>
-git show origin/<branch>:<path>
-```
-
-Open each candidate and list only the files that implement the feature, marked
-`(inferred)`. A wrong path costs more than a missing one. In any other directory, drop
+List a file only after reading it on the default branch of `sources.github` and
+confirming it implements the feature. Mark each `(inferred)`. Read through a local clone's
+remote-tracking branch or through the GitHub connector, and never from a working tree,
+which may hold someone's unmerged work. Never check out, pull, or stash to get there. A
+wrong path costs more than a missing one, so with no way to read the default branch, drop
 the heading and say so in the report.
 
 ## Match before creating
@@ -73,41 +71,32 @@ the heading and say so in the report.
    a new one with `Related: #<n> (closed)`.
 2. **This meeting's key:** search the repo's issues for it. A hit with the same
    deliverable is a rerun, so update it.
-3. **Open issues:** run two searches, one in the ticket's words and one in the words a
+3. **Open issues:** search twice, once in the ticket's words and once in the words a
    reporter would use. Read the likely hits and update one that covers the same work.
    When a match is plausible but unclear, create a new issue with
    `Possibly related: #<n>`.
 
 ## Write
 
-Each meeting owns one section of an issue body, held between
-`<!-- <key>:start -->` and `<!-- <key>:end -->`. Write every body through the merge
-script, so a rerun replaces that section and the text people wrote stays. Pass `-` as the
-body file for a new issue. Keep the files in a `mktemp -d` directory.
-
-```bash
-gh issue view <n> -R <owner/repo> --json body -q .body > <tmp>/body.md
-node "${CLAUDE_PLUGIN_ROOT}/scripts/merge-section.mjs" <tmp>/body.md <tmp>/section.md "<key>" > <tmp>/merged.md
-gh issue edit <n> -R <owner/repo> --body-file <tmp>/merged.md
-gh issue create -R <owner/repo> --title "<title>" --body-file <tmp>/merged.md --label "<label>"
-```
+Each meeting owns one section of an issue body, held between `<!-- <key>:start -->` and
+`<!-- <key>:end -->`. A new issue's body is that one section. To update an issue, read its
+body immediately before writing, replace the section that carries this key or append the
+section under a `---` rule when the key is absent, and send back everything outside the
+markers exactly as it was read. That text belongs to the people who wrote it, and so does
+another meeting's section.
 
 ## Label
 
 Every issue this contract creates carries `tickets.label`, so the team can tell it from
-an issue a person filed. When the repo lacks the label, create it once:
-
-```bash
-gh label list -R <owner/repo> --search "<label>"
-gh label create "<label>" -R <owner/repo> --description "Filed from meeting notes by nt-pm"
-```
+an issue a person filed. Create the label when the repo lacks it, and never change one
+that exists.
 
 ## Triage
 
-| Work            | Assignee                                     | Board status     |
-| --------------- | -------------------------------------------- | ---------------- |
-| Copy change     | `@copilot` when `tickets.copilot` is `true`  | `tickets.status` |
-| Everything else | none                                         | `tickets.status` |
+| Work            | Assignee                                   | Board status     |
+| --------------- | ------------------------------------------ | ---------------- |
+| Copy change     | Copilot when `tickets.copilot` is `true`   | `tickets.status` |
+| Everything else | none                                       | `tickets.status` |
 
 A copy change meets every one of these, and anything short of that is "everything else":
 
@@ -117,26 +106,16 @@ A copy change meets every one of these, and anything short of that is "everythin
 - It needs no change to logic, layout, schema, or translation keys, and the text does not
   live in a CMS.
 
-Assign Copilot with `--assignee "@copilot"` on `gh issue create`. If GitHub refuses, the
-repo has no Copilot coding agent: create the issue unassigned and report it. A `## Triage`
-section in the context body overrides this table.
+Assign Copilot when the issue is created. If GitHub refuses, the repo has no Copilot
+coding agent: create the issue unassigned and report it. A `## Triage` section in the
+context body overrides this table.
 
 ## Board
 
 With `sources.github_project` set, add each new issue to that project and set its Status
-to `tickets.status`. Read the IDs on each run and never store them. `<owner>` and
-`<number>` come from the project URL.
-
-```bash
-gh project item-add <number> --owner <owner> --url <issue_url> --format json -q .id
-gh project view <number> --owner <owner> --format json -q .id
-gh project field-list <number> --owner <owner> --format json
-gh project item-edit --id <item_id> --project-id <project_id> --field-id <status_field_id> --single-select-option-id <option_id>
-```
-
-When the board has no option named `tickets.status`, leave the status unset and report
-it. An issue already on the board keeps its status. A refused project command means `gh`
-lacks the scope: report `gh auth refresh -s project` and go on.
+to `tickets.status`. Look the project's fields and options up on each run and never store
+their ids. When the board has no option named `tickets.status`, leave the status unset
+and report the names it has. An issue already on the board keeps its status.
 
 ## Limits
 
@@ -151,3 +130,9 @@ never edit text outside the marked sections.
 - An unattended run files only under `post`. Under `draft` it lists the tickets in the
   draft message and creates none.
 - If GitHub is unavailable, print each ticket and report it as `drafted`.
+
+## Corrections
+
+When the user corrects a term, an owner, or a triage call, fix the affected sections and
+record the rule in the context body per [client-config.md](client-config.md#body), so a
+rerun keeps it.
