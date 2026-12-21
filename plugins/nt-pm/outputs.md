@@ -95,13 +95,15 @@ meeting went. Keep internal notes from the context body out of client-facing out
 Outside the client's own channels and folders, describe the client by sector and never by
 name.
 
-A client-facing deck or document reads as an agency presenting its work:
+Write client decks and reports as part of the client's team. Use "we" for the whole
+team. Credit the client for the direction and work already underway, then explain where
+we can help. In proposals and statements of work, name both parties.
 
 - **One message.** State the BLUF as a single governing message, then group the support
   under it by audience or outcome. If the sources do not settle the message, ask the user
   for it once.
-- **Numbers.** Use a number only when it carries the message and reads as a win. State the
-  outcome; never report results as an error count or a ratio such as 998 of 999.
+- **Numbers.** Report results that matter to the client, including setbacks. Give the
+  baseline and measurement period. Mention other changes that could explain the result.
 - **Asks.** Prefer a topic to align on, with a proposed default the client can veto, over
   a decision to make. Never ask the client to pick items out of raw data.
 - **Proposals.** When the sources do not state a date, plan, or readiness claim, mark it
