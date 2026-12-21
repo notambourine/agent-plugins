@@ -46,6 +46,9 @@ State what the sources show: merged, in early access, scheduled for a date. Writ
 its comparison and window. When a release state is unclear, ask before drafting. Every
 headline option offered to the user must be true.
 
+Credit a change for a result only when the evidence supports it. If orders rose after a
+redesign and ad spend also rose, report both changes without crediting the redesign.
+
 ## Worked through
 
 A skill with a 🧗 *Worked through* section uses this bullet:
