@@ -22,7 +22,7 @@
     {
       "name": "nt-pm",
       "source": "./plugins/nt-pm",
-      "description": "Drafts client call agendas and follow-ups, deploy notes, and weekly recaps in plain English, and shares files through Drive. Posts only where a client context opts in and never deploys. Client facts live outside this repo.",
+      "description": "Drafts client call agendas and follow-ups, deploy notes, and weekly recaps in plain English, files tickets from meeting notes, and shares files through Drive. Posts only where a client context opts in and never deploys. Client facts live outside this repo.",
       "strict": false
     },
     {

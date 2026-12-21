@@ -30,6 +30,7 @@ sources:
     internal: ["#acme-internal"]
     external: ["#ext-acme"]
   granola: true
+  granola_folder: FOLDER_ID
   drive: https://drive.google.com/drive/folders/FOLDER_ID
   drive_dir: Shared drives/acme-shared
   email: false
@@ -72,6 +73,7 @@ complete. Board guide: the project description.
 | `sources.slack.internal` | required          | Team channels about the client; Slack is always read                                           |
 | `sources.slack.external` | none              | Shared channels with the client; read for asks, approvals, and tone                            |
 | `sources.granola`        | `false`           | Read call notes from Granola                                                                   |
+| `sources.granola_folder` | none              | Granola folder id that `tickets` reads when no meeting is named; covers internal meetings      |
 | `sources.drive`          | none              | Folder read for context and written for Doc outputs                                            |
 | `sources.drive_dir`      | none              | Folder under the Google Drive for desktop mount where decks land, e.g. `Shared drives/<drive>` |
 | `sources.email`          | `false`           | Opt-in Gmail search on `domains`                                                               |
