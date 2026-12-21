@@ -1,5 +1,5 @@
-/* Cover the emitted routing context and every case where the repo gate suppresses it. */
-import { match, strictEqual } from 'node:assert/strict';
+/* Cover the emitted conventions and every case where the repo gate suppresses them. */
+import { deepStrictEqual, match, strictEqual } from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -28,22 +28,20 @@ function run({ cwd = HERE, env = {}, raw } = {}) {
 const briefOf = (r) => r?.hookSpecificOutput?.additionalContext;
 
 describe('session-brief', () => {
-  it('names every skill in the set inside a repo', () => {
-    const text = briefOf(run());
-    match(text, /^Use nt-dev skills/);
-    for (const name of ['commit', 'pr', 'issue', 'recall', 'cleanup', 'eod-update', 'eow-update']) {
-      match(text, new RegExp(`/nt-dev:${name}\\b`));
-    }
+  it('names only the skills whose conventions it states', () => {
+    const named = [...briefOf(run()).matchAll(/\/nt-dev:([\w-]+)/g)].map((m) => m[1]);
+    deepStrictEqual(named, ['commit', 'pr', 'issue']);
   });
 
   it('reports the SessionStart event, not the PreToolUse the siblings emit', () => {
     strictEqual(run().hookSpecificOutput.hookEventName, 'SessionStart');
   });
 
-  /* The brief must retain the convention removed from the shorter descriptions. */
-  it('carries the commit convention the description no longer states', () => {
+  /* The commit skill's description omits the convention, so the brief must carry it. */
+  it('carries the commit convention and yields to the repo format', () => {
     match(briefOf(run()), /`scope: description`/);
-    match(briefOf(run()), /instead of Conventional Commits/);
+    match(briefOf(run()), /not Conventional Commits/);
+    match(briefOf(run()), /unless this repo documents or enforces its own format/);
   });
 
   it('emits nothing outside a repo', () => {
