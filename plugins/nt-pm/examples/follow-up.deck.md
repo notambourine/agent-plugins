@@ -7,19 +7,15 @@ footer: Ecommerce retailer / Call follow-up
 
 <!-- _class: lead -->
 
-<p class="eyebrow">Call follow-up</p>
+# the cart ships lighter
 
-# the cart ships _lighter_
-
-What we decided on 14 October, who owns each step, and when we meet next.
-
-<p class="eyebrow">14 October 2026</p>
+Call follow-up, 14 October 2026
 
 ---
 
-<p class="eyebrow">01 / Decisions</p>
+<p class="eyebrow">Decisions</p>
 
-## what we _decided_
+## the reviews widget leaves the cart on 4 November
 
 | Decision                                | Owner             |
 | --------------------------------------- | ----------------- |
@@ -29,9 +25,9 @@ What we decided on 14 October, who owns each step, and when we meet next.
 
 ---
 
-<p class="eyebrow">02 / Action items</p>
+<p class="eyebrow">Action items</p>
 
-## who does _what_
+## three things to finish first
 
 | Item                      | Owner        | Due     |
 | ------------------------- | ------------ | ------- |
@@ -41,9 +37,9 @@ What we decided on 14 October, who owns each step, and when we meet next.
 
 ---
 
-<p class="eyebrow">03 / Open questions</p>
+<p class="eyebrow">Open questions</p>
 
-## still to _answer_
+## two questions still need an answer
 
 | Question                                      | Who answers       |
 | --------------------------------------------- | ----------------- |
@@ -52,8 +48,8 @@ What we decided on 14 October, who owns each step, and when we meet next.
 
 ---
 
-<p class="eyebrow">04 / Next</p>
+<!-- _class: close -->
 
-## we meet _21 October_
+## we meet 21 October
 
 Tuesday, 10:00, 30 minutes. Agenda follows a day ahead.

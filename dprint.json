@@ -15,6 +15,7 @@
     "**/*.local.md",
     "vendor/NOTICE.md",
     "plugins/nt-brand/skills/system/**",
+    "plugins/nt-pm/examples/**",
     "plugins/nt-vendor/skills/**",
     "vendor/pristine/**"
   ],

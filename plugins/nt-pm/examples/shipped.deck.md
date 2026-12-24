@@ -7,34 +7,30 @@ footer: Ecommerce retailer / Deploys
 
 <!-- _class: lead -->
 
-<p class="eyebrow">Deploys</p>
+# mobile pages got 4x lighter
 
-# last 7 days, _shipped_
-
-What changed on the site, in plain terms.
-
-<p class="eyebrow">7 to 13 October 2026</p>
+Deploys, 7 to 13 October 2026
 
 ---
 
 <!-- _class: stats -->
 
-<p class="eyebrow">01 / Results</p>
+<p class="eyebrow">Performance</p>
 
-## mobile pages got _4x_ lighter
+## shoppers wait 3.4 seconds less on mobile
 
-- **4x**
-  lighter mobile pages, 206 MB to 48 MB across audited pages
-- **5 s**
-  mobile LCP, down from 8.4
+- **5.0 s**
+  until the main content appears, down from 8.4 s
+- **48 MB**
+  downloaded across the audited pages, down from 206 MB
 
-<p class="eyebrow">Lighthouse, before and after 8 October 2026</p>
+<p class="eyebrow">Largest Contentful Paint and page weight, Lighthouse mobile, before and after 8 October 2026.</p>
 
 ---
 
-<p class="eyebrow">02 / Features</p>
+<p class="eyebrow">Features</p>
 
-## gift cards at _checkout_
+## gift cards at checkout
 
 Shoppers can apply a gift card and a promo code on the same order.
 
@@ -42,9 +38,9 @@ Shoppers can apply a gift card and a promo code on the same order.
 
 <!-- _class: split -->
 
-<p class="eyebrow">03 / Fixes</p>
+<p class="eyebrow">Fixes</p>
 
-## smaller _fixes_
+## five smaller fixes
 
 - Sort order on sale pages
 - Cart count after sign-in
@@ -54,8 +50,8 @@ Shoppers can apply a gift card and a promo code on the same order.
 
 ---
 
-<p class="eyebrow">04 / Behind the scenes</p>
+<!-- _class: close -->
 
-## faster _releases_
+## previews build in half the time
 
-Previews build in half the time, so fixes reach review the same day.
+Behind the scenes: fixes now reach review the same day.
