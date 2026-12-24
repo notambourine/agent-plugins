@@ -48,16 +48,14 @@ p            { font-size: var(--fs-body); line-height: var(--lh-body);
                color: var(--fg2); margin: 0; text-wrap: pretty; }
 .lede        { font-size: var(--fs-lede); line-height: var(--lh-lede); }
 small        { font-size: var(--fs-caption); color: var(--fg3); }
-/* Sentence-case supporting label, used under a heading or over a logo wall.
-   The sentence-case counterpart to .eyebrow; never ALL CAPS. */
+/* Supporting label under a heading or over a logo wall. */
 .caption     { font-size: var(--fs-caption); color: var(--fg3);
                font-family: var(--font-accent); font-weight: var(--fw-medium); }
-.eyebrow     { font-size: var(--fs-caption); letter-spacing: var(--ls-allcaps);
-               text-transform: uppercase; color: var(--accent-text);
+.eyebrow     { font-size: var(--fs-caption); color: var(--accent-text);
                font-weight: var(--fw-semibold); font-family: var(--font-accent); }
 
-/* Use the drawn italic for optional headline emphasis. */
-h1 em, h2 em, .display em { color: var(--accent-text); font-style: italic; }
+/* Size and place already stress a headline, so emphasis inside one stays quiet. */
+h1 em, h2 em, .display em { color: inherit; font-style: normal; }
 
 /* Pink, underlined links are for prose: pink and body grey share a luminance,
    so the underline is what marks the link. Links in chrome (nav, footer,
@@ -91,7 +89,8 @@ a:focus-visible { border-radius: var(--r-xs); }
 /* Controls ignore inherited type by default; a button-as-card would set Arial. */
 button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
 
-code, kbd, pre { font-family: var(--font-mono); font-size: var(--fs-body); }
+code, kbd, pre { font-family: var(--font-mono); font-size: 0.875em; }
+td { font-variant-numeric: tabular-nums; }
 /* Neutral: a file name is reference, and a pink tint reads as an alarm. */
 :not(pre) > code { background: var(--bg-raised); color: var(--fg1);
                border: 1px solid var(--line);
@@ -116,3 +115,4 @@ hr           { border: 0; border-top: 1px solid var(--line); margin: var(--sp-8)
 /* The light-theme token remap lives in vars.css, so the vars-alone
    import path carries both themes. This only applies the ground. */
 .theme-light { background: var(--bg); color: var(--fg2); color-scheme: light; }
+.theme-dark  { background: var(--bg); color: var(--fg2); color-scheme: dark; }

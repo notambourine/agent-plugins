@@ -11,50 +11,55 @@ description:
 
 ## Choose a reference
 
-- **Copy.** Start with the [golden set](references/voice.md) when writing or
-  reviewing public or client material. Use the
-  [anonymous case studies](references/case-studies/README.md) for results. Keep
-  client names private.
-- **Design.** Check the [visual rules](references/visual.md) for layout, fonts
-  and logo use. Read exact values from CSS. Copy the closest markup from
-  `examples/` and keep its classes.
-- **Slides.** Read the [deck guide](references/decks.md) and, for client decks,
-  the [voice guide](references/voice.md). Reopen the applicable guides before
-  rebuilding or after a session summary. Consult the visual rules when designing
-  slides.
-- **Other PDFs.** Follow the [document guide](references/documents.md) for
+- **Copy.** The [voice guide](references/voice.md) has our descriptor, approved
+  lines and before/after examples. Results come from the
+  [anonymous case studies](references/case-studies/README.md). Keep client names
+  private.
+- **Design.** The [visual rules](references/visual.md) cover color, layout, type
+  and logo use. Take exact values from the CSS, and copy the closest markup from
+  `examples/` with its classes.
+- **Slides.** Read the [deck guide](references/decks.md), plus the voice guide
+  for client decks and the visual rules when designing slides. Reread them
+  before a rebuild or after a session summary, since a deck rebuilt from memory
+  drifts from the guidance.
+- **Other PDFs.** The [document guide](references/documents.md) covers
   contracts, proposals and reports.
-- **Installation and assets.** The [README](README.md) covers integration, file
-  selection and logo generation.
+- **Installation and assets.** The [README](README.md) covers integration and
+  file selection.
+
+When you draft for us, give the lab report, not the diagnosis: what was
+measured, against what and what it can't tell us. The person who knows the
+client decides what it means.
 
 ## Name shared files
 
-Use the document title as the PDF filename so the recipient can recognize it
+The PDF filename is the document title, so the recipient can recognize it
 outside its folder.
 
-- Write `NoTambourine · Client (Topic).pdf`, parties joined with `·` as in a
-  document H1. Internal work drops the client: `NoTambourine (Topic).pdf`.
-- Name the topic by what the reader gets, never the tool: `(SEO Crawl)`, not
-  `(Screaming Frog)`.
-- Add the month to a point-in-time report: `(SEO Crawl, Oct 2026)`. Never add a
-  version suffix or `final`.
-- Append a signed document's ref so the file, footer, and DocuSign envelope
-  match: `NoTambourine · Client (SOW 2) NTB-CLI-SOW2.pdf`.
-- Keep the source a lowercase slug beside its export, dated runs as
-  `seo-crawl-2026-10.md`. Never ship `deck.pdf` or `doc.pdf`.
+| File                 | Name                                                                                                              |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Client work          | `NoTambourine · Client (Topic).pdf`, parties joined with `·` as in a document H1                                  |
+| Internal work        | `NoTambourine (Topic).pdf`                                                                                        |
+| Point-in-time report | Add the month: `(SEO Crawl, Oct 2026)`                                                                            |
+| Signed document      | Append the ref: `NoTambourine · Client (SOW 2) NTB-CLI-SOW2.pdf`, so the file, footer and DocuSign envelope match |
+| Source               | A lowercase slug beside its export, dated runs as `seo-crawl-2026-10.md`                                          |
+
+Name the topic by what the reader gets, never the tool: `(SEO Crawl)`, not
+`(Screaming Frog)`. Never add a version suffix or `final`, and never ship
+`deck.pdf` or `doc.pdf`.
 
 ## Make brand changes in this repository
 
-Use the CSS and artwork in `notambourine/brand-kit`. Fix problems here, then
-update the pinned version in each project. Keep workarounds for a limited theme
-system in the project that needs them.
+Fix a problem with the CSS or artwork in `notambourine/brand-kit`, then update
+the pinned version in each project. A workaround for a limited theme system
+stays in the project that needs it.
 
-Use semantic CSS aliases. Use primitives when an alias is missing or a framework
-requires them. The README covers framework exceptions. Only renderer `var()`
+Use semantic CSS aliases, and primitives only when an alias is missing or a
+framework requires them (the README covers those). Only renderer `var()`
 fallbacks can contain hardcoded colors.
 
-Read doctrine only when needed: `doctrine/SOUL.md` holds client-facing beliefs
-and `doctrine/CULTURE.md` the team's internal working rules. notambourine.com
-publishes edited versions; do not infer internal policy from what they omit.
-Keep client material unpublished; `/reports/` and `/pog/` are disallowed to
-agents.
+`doctrine/SOUL.md` holds client-facing beliefs and `doctrine/CULTURE.md` the
+team's internal working rules. Read them when the task needs them.
+notambourine.com publishes edited versions; do not infer internal policy from
+what they omit. Keep client material unpublished; `/reports/` and `/pog/` are
+disallowed to agents.

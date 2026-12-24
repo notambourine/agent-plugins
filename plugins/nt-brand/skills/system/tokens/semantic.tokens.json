@@ -123,9 +123,9 @@
     "danger-soft": {
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.949, 0.502, 0.2392],
+        "components": [1, 0.3216, 0.2196],
         "alpha": 0.16,
-        "hex": "#F2803D"
+        "hex": "#FF5238"
       },
       "$extensions": {
         "com.notambourine.tailwind": "color-danger-soft"
@@ -134,8 +134,8 @@
     "danger-fg": {
       "$value": {
         "colorSpace": "srgb",
-        "components": [1, 0.702, 0.5412],
-        "hex": "#FFB38A"
+        "components": [1, 0.5412, 0.4588],
+        "hex": "#FF8A75"
       },
       "$description": "error text, on the page or on the danger tint"
     },
@@ -196,7 +196,7 @@
     }
   },
   "font": {
-    "$description": "Three faces: Hanken Grotesk headings, JetBrains Mono for running text, labels, and code, and Nunito reserved for the wordmark. The --nt-* primitive carries the stack and the alias names the job: Tailwind claims --font-*, so a Tailwind surface reads the primitive.",
+    "$description": "Hanken Grotesk for headings, sentences, and controls; JetBrains Mono for data and code; Nunito reserved for the wordmark. The --nt-* primitive carries the stack and the alias names the job: Tailwind claims --font-*, so a Tailwind surface reads the primitive.",
     "$type": "fontFamily",
     "nt-font-nunito": {
       "$value": ["Nunito", "system-ui", "sans-serif"]
@@ -228,22 +228,22 @@
       }
     },
     "font-accent": {
-      "$value": "{font.nt-font-jetbrains}",
-      "$description": "eyebrows, labels, buttons: the body face, heavier",
+      "$value": "{font.nt-font-hanken}",
+      "$description": "labels and buttons: the body face, heavier",
       "$extensions": {
         "com.notambourine.tailwind": "font-accent"
       }
     },
     "font-body": {
-      "$value": "{font.nt-font-jetbrains}",
-      "$description": "running text",
+      "$value": "{font.nt-font-hanken}",
+      "$description": "sentences",
       "$extensions": {
         "com.notambourine.tailwind": "font-body"
       }
     },
     "font-mono": {
       "$value": "{font.nt-font-jetbrains}",
-      "$description": "code: same face",
+      "$description": "figures, chart labels, sources, code",
       "$extensions": {
         "com.notambourine.tailwind": "font-mono"
       }
@@ -305,42 +305,47 @@
     },
     "fs-lede": {
       "$value": {
-        "value": 1,
+        "value": 1.3125,
         "unit": "rem"
       },
-      "$description": "16px, the intro paragraph",
+      "$description": "21px, the intro paragraph",
       "$extensions": {
         "com.notambourine.tailwind": "text-lede"
       }
     },
     "fs-reading": {
-      "$value": { "value": 0.9375, "unit": "rem" },
-      "$description": "15px for long-form reading on screen",
-      "$extensions": { "com.notambourine.tailwind": "text-reading" }
+      "$value": {
+        "value": 1.0625,
+        "unit": "rem"
+      },
+      "$description": "17px for long-form reading on screen",
+      "$extensions": {
+        "com.notambourine.tailwind": "text-reading"
+      }
     },
     "fs-body": {
       "$value": {
-        "value": 0.8125,
+        "value": 1,
         "unit": "rem"
       },
-      "$description": "13px for controls, short copy and code"
+      "$description": "16px for controls and copy"
     },
     "fs-small": {
       "$value": {
         "value": 0.875,
         "unit": "rem"
       },
-      "$description": "14px for introductions and large buttons",
+      "$description": "14px for small controls and tables",
       "$extensions": {
         "com.notambourine.tailwind": "text-small"
       }
     },
     "fs-caption": {
       "$value": {
-        "value": 0.75,
+        "value": 0.8125,
         "unit": "rem"
       },
-      "$description": "12px: captions, badges, footer",
+      "$description": "13px: captions, badges, footer",
       "$extensions": {
         "com.notambourine.tailwind": "text-caption"
       }
@@ -372,7 +377,7 @@
       }
     },
     "lh-body": {
-      "$value": 1.7
+      "$value": 1.55
     },
     "lh-tight": {
       "$value": 1.3,
@@ -380,16 +385,16 @@
     }
   },
   "tracking": {
-    "$description": "Tracking tightens as size grows. The monospace body sets its own spacing, so it takes none.",
+    "$description": "Tracking tightens as size grows.",
     "$type": "number",
     "ls-display": {
-      "$value": -0.03,
+      "$value": -0.045,
       "$extensions": {
         "com.notambourine.tailwind": "tracking-display"
       }
     },
     "ls-tight": {
-      "$value": -0.02,
+      "$value": -0.03,
       "$extensions": {
         "com.notambourine.tailwind": "tracking-tight"
       }

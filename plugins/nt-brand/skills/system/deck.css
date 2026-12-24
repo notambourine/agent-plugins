@@ -23,37 +23,107 @@ section {
   width: 960px;
   height: 540px;
   padding: 56px 56px 72px;
-  background: var(--bg, #0B0B0C);
+  background: var(--ground);
   color: var(--fg2, #C9C9CE);
-  font-family: var(--font-body, ui-monospace, 'SF Mono', Monaco, monospace);
-  font-size: 18px;
-  line-height: 1.6;
-  letter-spacing: 0.01em;
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-size: 21px;
+  line-height: 1.42;
+  letter-spacing: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   gap: 0.6em;
 }
 
-/* `<!-- _class: lead -->` centers a title slide. The directive vocabulary is
-   why this engine beats a dumb split on `---`. */
-section.lead {
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+/* ---------------------------------------------------------
+   Grounds. Every slide is paper, so a change of background means something:
+   the cover, a break and the close are black with the brand's own light, and
+   `pink` or `mint` fills the rare slide that is a single number or sentence.
+   A ground remaps the tokens rather than each rule, so text, marks, the lockup
+   and a slide's own scoped style all follow it.
+   --------------------------------------------------------- */
+section { --ground: var(--bg); }
+/* Named exceptions, not a bare `section`: Marpit turns tokens.css's `:root` into
+   a rule that outranks one. */
+section:not(.lead, .divider, .close, .dark) {
+  --bg: var(--nt-canvas, #F3EFF1);
+  --bg-card: var(--nt-paper, #FAF8F9);
+  --bg-raised: color-mix(in srgb, var(--fg1) 11%, var(--bg));
+  --fg1: var(--nt-ink-rose, #1A1517);
+  --fg2: var(--nt-ink-70, #404040);
+  --fg3: var(--nt-mid-deep, #5E555A);
+  --fg-disabled: var(--nt-mid, #776C72);
+  --accent: var(--nt-pink, #E75A7C);
+  --accent-text: var(--nt-pink-deep, #A83758);
+  --accent-fg: var(--nt-pink-deep, #A83758);
+  --support-fg: var(--nt-mint-deep, #1B6F62);
+  --support-soft: var(--nt-mint-soft, #DCF3EF);
+  --danger-fg: var(--nt-danger-deep, #C4260A);
+  --danger-soft: var(--nt-danger-soft, #FFE3DD);
+  --line: var(--nt-line, #E2DBDF);
+  --line-control: var(--nt-line-control, #8A7F85);
 }
-/* The title has to outweigh the purpose line: a wide mono line at body size
-   reads as heavy as a 2em headline. */
-section.lead h1 { font-size: 3.2em; margin-bottom: 0.15em; }
-section.lead p:not(.eyebrow) { font-size: 0.85em; color: var(--fg3, #8A8A92); max-width: 64ch; text-wrap: balance; }
-section.lead p.eyebrow:last-of-type { margin-top: 1.4em; color: var(--fg3, #8A8A92); }
+section:is(.lead, .divider, .close, .dark) {
+  --bg: var(--nt-bg, #0B0B0C);
+  --bg-card: var(--nt-surface-1, #141416);
+  --fg1: var(--nt-fg1-dark, #F5F5F7);
+  --fg2: var(--nt-fg2-dark, #C9C9CE);
+  --fg3: color-mix(in srgb, var(--fg1) 64%, transparent);
+  --fg-disabled: var(--nt-fg-mute, #77777F);
+  --accent-text: var(--nt-pink, #E75A7C);
+  --accent-fg: #F5A6BB;
+  --support-fg: #8FDCD0;
+  --support-soft: rgba(88, 201, 185, 0.16);
+  --danger-fg: #FF8A75;
+  --danger-soft: rgba(255, 82, 56, 0.16);
+  --line: var(--nt-border, #2A2A2E);
+  --line-control: var(--nt-border-control, #6B6B73);
+}
+/* The one place the gradient lives: light from the corner the tambourine sits in. */
+section:is(.lead, .divider, .close) {
+  --ground:
+    radial-gradient(75% 115% at 100% 0%, var(--nt-pink-deep, #A83758), color-mix(in srgb, var(--nt-pink-deep, #A83758) 48%, transparent) 34%, color-mix(in srgb, var(--nt-pink-deep, #A83758) 14%, transparent) 66%, transparent 88%),
+    var(--bg);
+  background: var(--nt-mark-faint-url, none) right -210px top -190px / 640px no-repeat, var(--ground);
+}
+section:is(.pink, .mint) {
+  --nt-lockup-url: var(--nt-lockup-ink-url);
+  --fg1: var(--nt-ink, #000000);
+  --fg2: var(--nt-ink, #000000);
+  --fg3: var(--nt-ink, #000000);
+  --fg-disabled: var(--nt-ink, #000000);
+  --fg-on-pink: var(--bg); /* text on an accent fill, which is ink here */
+  --accent: var(--nt-ink, #000000);
+  --accent-text: var(--nt-ink, #000000);
+  --support-fg: var(--nt-ink, #000000);
+  --danger-fg: var(--nt-ink, #000000);
+  --bg-raised: color-mix(in srgb, var(--nt-ink, #000000) 13%, transparent);
+  --bg-card: var(--bg-raised);
+  --support-soft: var(--bg-raised);
+  --danger-soft: var(--bg-raised);
+  --line: color-mix(in srgb, var(--nt-ink, #000000) 28%, transparent);
+  --line-control: color-mix(in srgb, var(--nt-ink, #000000) 60%, transparent);
+  --tint: 8%; /* a chart fill under ink figures, so it stays light */
+}
+section.pink { --bg: var(--nt-pink, #E75A7C); }
+section.mint { --bg: var(--nt-mint, #58C9B9); }
+
+/* The cover, a break and the close share one composition: lockup at the top,
+   type set from the lower left, clear of the artwork. */
+section:is(.lead, .divider, .close) { justify-content: flex-end; align-items: flex-start; padding: 56px; }
+section:is(.lead, .divider, .close) :is(h1, h2) { max-width: 6em; margin: 0 0 0.27em; line-height: 0.92; letter-spacing: -0.05em; font-weight: var(--fw-black, 800); }
+section.lead :is(h1, h2) { font-size: 5em; }
+section:is(.divider, .close) :is(h1, h2) { font-size: 4em; }
+section:is(.lead, .divider, .close) p { max-width: 33em; }
+section.close p { color: var(--fg1); }
 
 section h1, section h2, section h3, section h4 {
   font-family: var(--font-display, system-ui, sans-serif);
-  font-weight: 700;
-  color: var(--fg1, #F5F5F7);
-  letter-spacing: -0.02em;
-  line-height: 1.15;
+  font-weight: 750;
+  color: var(--fg1);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
   text-wrap: balance;
   margin: 0;
 }
@@ -61,38 +131,36 @@ section h1 { font-size: 2.6em; }
 section h2 { font-size: 1.9em; }
 section h3 { font-size: 1.25em; }
 section h4 { font-size: 1em; }
-/* `--accent-text`, not `--accent`: this is the accent as prose, and it is the
-   token that flips to the text-grade deep pink under `.theme-light`. */
-section h1 em, section h2 em { color: var(--accent-text, #E75A7C); font-style: italic; }
+/* A headline states the point; size and place already stress it. `<b>` in a
+   headline tints the one figure it turns on. */
+section :is(h1, h2) em { font-style: normal; }
+section :is(h1, h2) :is(b, strong) { font-weight: inherit; color: var(--accent-text); }
 
-/* The eyebrow, first line of the deck grammar. It lived in every deck's own
-   `<style>` block before this rule existed, which is how a hand-picked hex got
-   into artifacts nothing can re-render. ALL CAPS is applied here rather than
-   typed, so the source stays sentence case and the one ALL-CAPS job in the
-   brand cannot be spelled wrong. Doubles as the grammar's later sublabel: one
-   class, one concept. */
+/* `.eyebrow` is optional above a headline and plain. Any later one, or any that
+   follows a headline, is the source note: mono, above the footer. */
 section .eyebrow {
-  font-family: var(--font-accent, ui-monospace, 'SF Mono', Monaco, monospace);
+  font-family: inherit;
   font-weight: var(--fw-semibold, 600);
-  font-size: 0.7em;
+  font-size: 0.76em;
   line-height: var(--lh-tight, 1.3);
-  letter-spacing: var(--ls-allcaps, 0.08em);
-  text-transform: uppercase;
-  color: var(--accent-text, #E75A7C);
-  margin: 0;
-}
-/* The eyebrow belongs to the headline, so it sits tighter to it than the
-   headline sits to the body. */
-section > :is(h1, h2) { margin-bottom: 0.35em; }
-/* A later eyebrow is the sublabel: the source or date under the content,
-   pinned above the footer and muted so it reads as a footnote. */
-section:not(.lead) > p.eyebrow ~ p.eyebrow {
-  margin-top: auto;
-  font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--fg3, #8A8A92);
+  color: var(--accent-text);
+  margin: 0;
 }
+section > :is(h1, h2) { margin-bottom: 0.35em; }
+section:not(.lead, .divider, .close) > :is(h1, h2, div, p.eyebrow, .say) ~ p.eyebrow {
+  margin-top: auto;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--fg3);
+}
+
+/* `<p class="say">`: a paragraph that is the whole slide. Bold carries the facts. */
+section p.say { font-size: 2.35em; font-weight: 500; line-height: 1.16; letter-spacing: -0.03em; color: var(--fg3); max-width: 17.2em; }
+section p.say strong, section p.say b { font-weight: 750; color: var(--fg1); }
 
 /* `font-size`, `line-height`, and `color` are named here because elements.css
    styles a bare `p` for a page - 13px, 1.7, secondary grey - and a slide is not a page: what
@@ -108,10 +176,7 @@ section a { color: var(--accent-text, #E75A7C); text-decoration: underline; text
 section strong { color: var(--fg1, #F5F5F7); font-weight: 600; }
 section em { font-style: italic; }
 
-/* Markers sit flush with the headline edge and text hangs past them; ch is
-   exact in the mono body, so the indent is the marker. */
-section ul { margin: 0; padding-left: 2ch; }
-section ol { margin: 0; padding-left: 3ch; }
+section ul, section ol { margin: 0; padding-left: 1.2em; }
 section li { margin-bottom: 0.35em; }
 section li::marker { color: var(--accent, #E75A7C); }
 
@@ -161,7 +226,9 @@ section th, section td {
   padding: 0.45em 0.7em;
   border-bottom: 1px solid var(--line, #2A2A2E);
 }
-section th { color: var(--fg1, #F5F5F7); font-weight: 600; }
+section th { color: var(--fg1); font-weight: 600; }
+/* Figures are mono, words are not: right-align a column of figures. */
+section td[style*="right"], section:is(.cohort, .bars, .dense) td:not(:first-child) { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.92em; font-variant-numeric: tabular-nums; }
 
 /* Pixels, not 60%: a percentage resolves against the wrapping paragraph and
    squashes the image. contain keeps a Marp `w:`/`h:` from distorting it. */
@@ -173,37 +240,30 @@ section hr { border: 0; border-top: 1px solid var(--line, #2A2A2E); width: 100%;
 /* ---------------------------------------------------------
    Slide variants. `lead` is the cover and there is one of
    those, so every other shape a deck needs is its own class.
-   Without them an author reaches for inline CSS, which is how
-   a deck ends up carrying brand values nothing can correct.
+   They are shortcuts, not the limit: a slide none of them fits
+   composes its own layout in a `<style scoped>` off the tokens.
    --------------------------------------------------------- */
-
-/* `<!-- _class: divider -->` - a turn in the story. One line, centered, pink.
-   Not `lead`: a cover and a section break are different slides. */
-section.divider {
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-section.divider h1, section.divider h2, section.divider h3 {
-  color: var(--accent-text, #E75A7C);
-}
 
 /* `<!-- _class: quote -->` - the whole slide is the quotation, so the rules
    that mark a quote inside prose would be marking nothing. */
-section.quote { align-items: center; justify-content: center; text-align: center; }
+section.quote { justify-content: center; }
 section.quote blockquote {
   border: 0;
   padding: 0;
-  font-size: 1.5em;
-  line-height: 1.3;
+  max-width: 17em;
+  font-size: 2.6em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   text-wrap: balance;
 }
 section.quote blockquote > * + * { margin-top: 0.6em; }
 /* An italic last line is the attribution, as in prose.css. */
 section.quote blockquote > p:last-child:not(:first-child):has(> em:only-child) {
-  font-family: var(--font-accent, ui-monospace, monospace);
-  font-size: 0.45em;
-  color: var(--fg3, #8A8A92);
+  font-size: 0.4em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--fg3);
 }
 
 /* `<!-- _class: split -->` - the list runs in two columns, so a slide can carry
@@ -221,7 +281,7 @@ section.split ul, section.split ol {
 section.split li { break-inside: avoid; }
 section.split :is(ul, ol) { font-size: 0.85em; }
 
-/* `<!-- _class: stats -->` - each bullet that leads with bold is a stat card,
+/* `<!-- _class: stats -->` - each bullet that leads with bold is a figure,
    one row, the bold line as the number. Same source shape as prose.css stat
    cards, so a result pasted from a report lands as-is. */
 section.stats ul {
@@ -230,70 +290,48 @@ section.stats ul {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  gap: 0.8em;
+  gap: 2em;
+  margin-block: auto;
 }
-section.stats li {
-  margin: 0;
-  padding: 0.9em 1em;
-  background: var(--bg-card, #141416);
-  border: 1px solid var(--line, #2A2A2E);
-  border-radius: var(--r-md, 14px);
-  font-size: 0.8em;
-  line-height: 1.45;
-}
+section.stats li { margin: 0; font-size: 0.9em; }
 section.stats li > strong:first-child {
   display: block;
   font-family: var(--font-display, system-ui, sans-serif);
-  font-size: 3em;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--accent-text, #E75A7C);
-  margin-bottom: 0.2em;
+  font-size: 5em;
+  font-weight: var(--fw-black, 800);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  margin-bottom: 0.12em;
 }
 /* Marp renders a newline as `<br>`; after a block-level number it is a blank line. */
 section.stats li > strong:first-child + br { display: none; }
 
-/* `<!-- _class: summary -->` - the takeaways as numbered cards, two across.
-   A link ending an item is its slide reference, pinned to the card's foot. */
+/* `<!-- _class: summary -->` - two to four takeaways side by side. Lead an item
+   with bold and that line becomes its figure. A link ending an item is its slide
+   reference. */
 section.summary ol {
+  flex: 1;
   list-style: none;
   padding: 0;
+  margin: 0.8em 0 1.6em;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.7em;
-  counter-reset: nt-summary;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
 }
-section.summary ol li {
-  counter-increment: nt-summary;
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0.8em 1em;
-  background: var(--bg-card, #141416);
-  border: 1px solid var(--line, #2A2A2E);
-  border-radius: var(--r-md, 14px);
-  font-family: var(--font-display, system-ui, sans-serif);
-  font-size: 1.1em;
-  line-height: 1.25;
-  color: var(--fg1, #F5F5F7);
+section.summary ol li { margin: 0; padding-inline: 1.4em; border-left: 1px solid var(--line-control); }
+section.summary ol li:first-child { padding-left: 0; border: 0; }
+section.summary ol li > strong:first-child {
+  display: block;
+  margin: 0 0 0.16em -0.03em;
+  font-size: 5.6em;
+  font-weight: var(--fw-black, 800);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  white-space: nowrap;
 }
-section.summary ol li::before {
-  content: counter(nt-summary, decimal-leading-zero);
-  font-family: var(--font-accent, ui-monospace, monospace);
-  font-size: 0.6em;
-  font-weight: var(--fw-semibold, 600);
-  color: var(--accent-text, #E75A7C);
-  margin-bottom: 0.5em;
-}
-section.summary ol li > a:last-child {
-  margin-top: auto;
-  padding-top: 1.2em;
-  align-self: flex-start;
-  font-family: var(--font-accent, ui-monospace, monospace);
-  font-size: 0.55em;
-  color: var(--fg3, #8A8A92);
-  text-decoration: none;
-}
+section.summary ol li > strong:first-child + br { display: none; }
+section.summary ol li > a:last-child { color: var(--fg1); white-space: nowrap; }
 
 /* `<!-- _class: stage -->` - sets the stage: the statement on the left, and
    a list of bold-led facts (prepared by, period, source) as a rail beside it. */
@@ -309,30 +347,20 @@ section.stage > p:not(.eyebrow) { margin-bottom: 0.7em; }
 section.stage > ul {
   grid-column: 2;
   grid-row: 1 / span 8;
+  align-self: start;
   list-style: none;
   margin: 0;
-  padding: 0.9em 1em;
-  background: var(--bg-card, #141416);
-  border: 1px solid var(--line, #2A2A2E);
-  border-radius: var(--r-md, 14px);
-  font-size: 0.72em;
+  padding: 0;
+  font-size: 0.8em;
   line-height: 1.4;
 }
 section.stage > ul li { margin-bottom: 0.9em; }
 section.stage > ul li:last-child { margin-bottom: 0; }
 section.stage > ul li > strong:first-child {
   display: block;
-  font-size: 0.8em;
-  font-weight: var(--fw-semibold, 600);
-  letter-spacing: var(--ls-allcaps, 0.08em);
-  text-transform: uppercase;
-  color: var(--accent-text, #E75A7C);
+  font-weight: 700;
 }
 section.stage > ul li > strong:first-child + br { display: none; }
-
-/* `<!-- _class: stats opener -->` - the slide that opens a section: an accent
-   rule across the top edge sets it apart from the tables that follow. */
-section.opener { border-top: 8px solid var(--accent, #E75A7C); }
 
 /* An italic line right under an image alone in its paragraph is the caption,
    as in prose.css. */
@@ -342,9 +370,8 @@ section p:has(> img:only-child) + p:has(> em:only-child) {
 }
 
 /* ---------------------------------------------------------
-   Data shapes, for a deck a program writes. Everything here is
-   reachable from Markdown plus a `_class`, because generated
-   slides cannot carry a `<style>` any more than authored ones.
+   Data shapes, for a deck a program writes: everything here is
+   reachable from Markdown plus a `_class`.
    --------------------------------------------------------- */
 
 /* A `---:` column arrives as an inline `text-align`, which already beats the
@@ -357,9 +384,9 @@ section :is(th, td):first-child { overflow-wrap: anywhere; min-width: 12ch; }
 /* `<!-- _class: dense -->` - ten to twelve rows on one slide. Fixed layout, so
    a long first cell truncates instead of renegotiating every column, and one
    line a row, because a wrapped row is what breaks the count. */
-section.dense { gap: 0.5em; }
-section.dense h2 { font-size: 1.5em; }
-section.dense table { table-layout: fixed; font-size: 0.66em; line-height: 1.35; }
+section.dense { gap: 0.3em; padding-top: 40px; }
+section.dense h2 { font-size: 1.4em; }
+section.dense table { table-layout: fixed; font-size: 0.62em; line-height: 1.3; }
 section.dense :is(th, td) {
   padding: 0.24em 0.7em;
   white-space: nowrap;
@@ -374,7 +401,7 @@ section.dense th:first-child { width: 36%; }
    is better; the glyph keeps telling the direction. */
 section :is(.up, .down, .flat) { font-variant-numeric: tabular-nums; white-space: nowrap; }
 section .up, section .down.good { color: var(--support-fg, #8FDCD0); }
-section .down, section .up.bad { color: var(--danger-fg, #FFB38A); }
+section .down, section .up.bad { color: var(--danger-fg, #FF8A75); }
 section .flat { color: var(--fg3, #8A8A92); }
 section :is(.up, .down, .flat)::before { content: ''; display: inline-block; margin-right: 0.4em; }
 section :is(.up, .down)::before { border-inline: 0.3em solid transparent; vertical-align: 0.08em; }
@@ -387,7 +414,6 @@ section .flat::before { width: 0.6em; border-top: 0.14em solid currentColor; ver
    badge never makes its row taller than a row without one. */
 section :is(.pass, .warn, .fail) {
   display: inline-block;
-  font-family: var(--font-accent, ui-monospace, monospace);
   font-weight: var(--fw-semibold, 600);
   font-size: 0.86em;
   letter-spacing: 0.04em;
@@ -396,7 +422,7 @@ section :is(.pass, .warn, .fail) {
   white-space: nowrap;
 }
 section .pass { background: var(--support-soft, rgba(88, 201, 185, 0.16)); color: var(--support-fg, #8FDCD0); }
-section .fail { background: var(--danger-soft, rgba(242, 128, 61, 0.16)); color: var(--danger-fg, #FFB38A); }
+section .fail { background: var(--danger-soft, rgba(255, 82, 56, 0.16)); color: var(--danger-fg, #FF8A75); }
 section .warn { box-shadow: inset 0 0 0 1px var(--line-control, #6B6B73); color: var(--fg2, #C9C9CE); }
 
 /* A bold first cell lifts its row: the total, or the one row the headline is
@@ -414,11 +440,11 @@ section td:first-child > em:only-child { font-style: normal; }
 /* `<!-- _class: cohort -->` - a retention triangle. Tint carries the pattern
    and the figure stays in the cell, so it survives greyscale print. Separate
    cells, not collapsed: a hairline between two tints reads as a third color. */
-section.cohort table { table-layout: fixed; border-collapse: separate; border-spacing: 3px; font-size: 0.72em; }
+section.cohort table { table-layout: fixed; border-collapse: separate; border-spacing: 3px; font-size: 0.9em; }
 section.cohort :is(th, td) { border: 0; padding: 0.5em 0.7em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 section.cohort th { font-weight: 400; color: var(--fg3, #8A8A92); }
 section.cohort td[style*="--v"] {
-  background: color-mix(in srgb, var(--accent, #E75A7C) calc(8% + var(--v) * 52%), transparent);
+  background: color-mix(in srgb, var(--accent, #E75A7C) calc(8% + var(--v) * var(--tint, 52%)), transparent);
   color: var(--fg1, #F5F5F7);
   border-radius: var(--r-xs, 6px);
 }
@@ -428,16 +454,18 @@ section.cohort td.na { color: var(--fg-disabled, #6B6B73); }
    the bar's start so the two read as one mark; keep that column left-aligned. */
 section.bars :is(th, td):last-child { width: 56%; }
 section.bars td[style*="--v"] {
-  background: linear-gradient(color-mix(in srgb, var(--accent, #E75A7C) 38%, transparent) 0 0) left center / calc(var(--v) * 100%) 62% no-repeat;
-  color: var(--fg1, #F5F5F7);
-  font-variant-numeric: tabular-nums;
+  background: linear-gradient(var(--bar, color-mix(in srgb, var(--fg1) 16%, var(--bg))) 0 0) left center / calc(var(--v) * 100%) 66% no-repeat;
+  color: var(--fg1);
 }
+/* Rows run largest first, so the top bar is the one the headline is about. */
+section.bars tbody tr:first-child td { font-weight: 700; color: var(--fg1); }
+section.bars tbody tr:first-child td[style*="--v"] { --bar: var(--accent); color: var(--fg-on-pink); }
 
 /* `<!-- _class: line -->` - the engine draws the table as this SVG. One accent
    series; the rest stay grey so the slide has one thing to look at. */
 section .nt-chart { flex: 1 1 0; min-height: 0; width: 100%; overflow: visible; }
 section .nt-chart .grid { stroke: var(--line, #2A2A2E); stroke-width: 1; }
-section .nt-chart :is(.tick, .label) { font-family: var(--font-accent, ui-monospace, monospace); font-size: 12px; fill: var(--fg3, #8A8A92); }
+section .nt-chart :is(.tick, .label) { font-family: var(--font-mono, ui-monospace, monospace); font-size: 12px; fill: var(--fg3, #8A8A92); }
 section .nt-chart .series { fill: none; stroke: var(--line-control, #6B6B73); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 section .nt-chart .dot { fill: var(--line-control, #6B6B73); }
 section .nt-chart .label { font-size: 13px; fill: var(--fg2, #C9C9CE); }
@@ -447,9 +475,8 @@ section .nt-chart .label.accent { fill: var(--accent-text, #E75A7C); font-weight
 
 /* Five or six stats wrap to two rows of three, with a smaller number so both
    rows clear the sublabel. */
-section.stats ul:has(> li:nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 0.6em; }
-section.stats ul:has(> li:nth-child(5)) li { padding: 0.7em 1em; }
-section.stats ul:has(> li:nth-child(5)) li > strong:first-child { font-size: 2.2em; }
+section.stats ul:has(> li:nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); gap: 1.2em 2em; }
+section.stats ul:has(> li:nth-child(5)) li > strong:first-child { font-size: 3em; }
 
 /* `<!-- _class: shot -->` - one screenshot takes whatever the headline and
    caption leave. Both maxima and no fixed side: the box keeps the image's own
@@ -483,12 +510,9 @@ section.compare li {
   grid-template-rows: auto minmax(0, 1fr);
   justify-items: start;
   gap: 0.6em;
-  font-family: var(--font-accent, ui-monospace, monospace);
   font-size: 12px;
   font-weight: var(--fw-semibold, 600);
   line-height: var(--lh-tight, 1.3);
-  letter-spacing: var(--ls-allcaps, 0.08em);
-  text-transform: uppercase;
   color: var(--fg3, #8A8A92);
 }
 section.compare li > br { display: none; }
@@ -508,13 +532,13 @@ section.compare li > img { order: 1; }
 /* `<!-- paginate: true -->` opts a deck in; Marpit fills the attribute. */
 section::after {
   color: var(--fg3, #8A8A92);
-  font-family: var(--font-accent, ui-monospace, monospace);
-  font-size: 13px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11.5px;
   padding: 28px 56px;
 }
 /* A cover carries no page number. Every deck used to print "1" on its title
    slide, which is the tell of a theme that never styled its own cover. */
-section.lead::after { display: none; }
+section:is(.lead, .divider, .close)::after { display: none; }
 
 /* The running mark, and the reason this rule exists: a deck leaves the building
    as a PDF attachment with no share link around it, and the theme owns no
@@ -530,30 +554,17 @@ section::before {
   width: 92px;
   height: 27px;
   background: var(--nt-lockup-url) left center / contain no-repeat;
-  opacity: 0.55;
 }
-/* The cover states the name properly: bigger, centered, at full strength. */
-section.lead::before {
-  top: 48px;
-  bottom: auto;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 154px;
-  height: 45px;
-  background-position: center;
-  opacity: 1;
-}
+/* The cover and close state the name properly: bigger, at the top. */
+section:is(.lead, .divider, .close)::before { top: 52px; bottom: auto; width: 190px; height: 56px; }
 
 /* `<!-- header: ... -->` and `<!-- footer: ... -->`, the two Marpit globals a
    deck uses to name a client or a date on every slide. The footer clears the
    running mark on the left and the page number on the right. */
 section > header, section > footer {
   position: absolute;
-  font-family: var(--font-accent, ui-monospace, monospace);
-  font-size: 12px;
-  font-weight: var(--fw-semibold, 600);
-  letter-spacing: var(--ls-allcaps, 0.08em);
-  text-transform: uppercase;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 11.5px;
   color: var(--fg3, #8A8A92);
   text-align: left;
   white-space: nowrap;
@@ -565,4 +576,4 @@ section > header { top: 28px; left: 56px; right: 56px; }
 section > footer { bottom: 28px; left: 168px; right: 100px; }
 /* The cover carries no running furniture: its lockup moves to the top, so a
    footer there would sit beside nothing. */
-section.lead > header, section.lead > footer { display: none; }
+section:is(.lead, .divider, .close) > :is(header, footer) { display: none; }

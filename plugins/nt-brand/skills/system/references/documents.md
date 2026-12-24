@@ -33,19 +33,18 @@ pandoc <slug>.md -f gfm+yaml_metadata_block -s --embed-resources \
   and the DocuSign envelope, so a citation finds all three.
 - `-f gfm` keeps a lone image a paragraph rather than a `<figure>` and turns a
   trailing `\` into the break a stat card needs.
-- `doc-standalone.css` carries the faces, tokens, and lockup as data URIs, so
+- `doc-standalone.css` carries the faces, tokens and lockup as data URIs, so
   `doc.html` is also a single file to attach. It is built from `prose.css` and
   `print.css`; correct the sources, never the build.
-- The page box, margins, page numbers, light theme, and lockup come from the
+- The page box, margins, page numbers, light theme and lockup come from the
   sheet. Never add a document-local `<style>` or print flags for them.
 - Chrome may refuse to launch in a sandboxed agent shell; rerun the print
   unsandboxed.
 
 ## Lay out the document
 
-- Start with `# NoTambourine · Client (*SOW 2*)`. Both parties appear in the
-  title. You can leave them out of the body. Only the short document name gets
-  emphasis.
+- Start with `# NoTambourine · Client (SOW 2)`. Both parties appear in the
+  title. You can leave them out of the body.
 - State the purpose in the first paragraph. It prints in larger type. Put
   references in the next paragraph.
 - Give each section an H2 and each clause an H3. The stylesheet colors H2s and

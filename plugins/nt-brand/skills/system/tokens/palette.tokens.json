@@ -51,23 +51,23 @@
     "nt-danger": {
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.949, 0.502, 0.2392],
-        "hex": "#F2803D"
+        "components": [1, 0.3216, 0.2196],
+        "hex": "#FF5238"
       },
-      "$description": "Status, not accent: errors only. Orange, so it never reads as the pink."
+      "$description": "Status, not accent: errors only. A clear red: a darkened orange turns brown."
     },
     "nt-danger-soft": {
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.9843, 0.902, 0.8549],
-        "hex": "#FBE6DA"
+        "components": [1, 0.8902, 0.8667],
+        "hex": "#FFE3DD"
       }
     },
     "nt-danger-deep": {
       "$value": {
         "colorSpace": "srgb",
-        "components": [0.6588, 0.2667, 0.0588],
-        "hex": "#A8440F"
+        "components": [0.7686, 0.149, 0.0392],
+        "hex": "#C4260A"
       },
       "$description": "text-grade danger: 5:1 on canvas, paper, and its tint"
     },
