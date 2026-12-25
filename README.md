@@ -87,6 +87,6 @@ blocked command on purpose, run it yourself outside the agent.
 
 ## More
 
-- [CONTRIBUTING.md](CONTRIBUTING.md) covers naming, layout, hooks, and the two mirrors.
+- [CONTRIBUTING.md](CONTRIBUTING.md) covers naming, layout, hooks, and the brand mirror.
 - The license is [MIT](LICENSE). Third-party notices are in
   [vendor/NOTICE.md](vendor/NOTICE.md).

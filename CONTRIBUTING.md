@@ -70,15 +70,10 @@ Rules: [.claude/rules/brand-mirror.md](.claude/rules/brand-mirror.md).
 
 ## Vendored skills
 
-```bash
-node scripts/vendor-skills.mjs check <name>
-node scripts/vendor-skills.mjs verify <name>
-node scripts/vendor-skills.mjs pull <name>
-node scripts/vendor-skills.mjs refs
-```
+`plugins/nt-vendor/` holds reviewed copies of other people's skills. Nothing updates them
+from upstream.
 
-Review the prose diff of every pull. Rules:
-[.claude/rules/vendored-skills.md](.claude/rules/vendored-skills.md).
+Rules: [.claude/rules/vendored-skills.md](.claude/rules/vendored-skills.md).
 
 ## Shell in skills
 

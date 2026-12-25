@@ -5,8 +5,7 @@
    block is a broken skill on every other machine - and nothing else in this repo catches
    it, because CI runs the skills' text through no shell.
 
-   Check only first-party prose. Read vendored paths from vendor/skills.json because `dest`
-   can place third-party material inside a first-party plugin.
+   Check only first-party prose. plugins/nt-vendor/ is third-party.
 
    The Bash tool on Windows runs Git Bash, so POSIX syntax and the MSYS coreutils are
    there. What is missing is BSD flag spellings, the Homebrew binaries, and anything
@@ -22,9 +21,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCANNED = /^(plugins\/.+\.(md|mjs)|scripts\/.+\.mjs)$/;
 const SELF = 'scripts/check-portable.mjs';
 
-const { skills } = JSON.parse(await readFile(join(root, 'vendor/skills.json'), 'utf8'));
-const vendored = skills.map((s) => `${s.dest ?? `plugins/nt-vendor/skills/${s.name}`}/`);
-const isVendored = (path) => vendored.some((dir) => path.startsWith(dir));
+const isVendored = (path) => path.startsWith('plugins/nt-vendor/');
 
 /* A line that names the platform it belongs to is documentation, not an instruction to run
    blind. That is the fix this check asks for, so it must not also fail it. */

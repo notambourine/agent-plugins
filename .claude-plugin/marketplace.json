@@ -28,7 +28,7 @@
     {
       "name": "nt-voice",
       "source": "./plugins/nt-voice",
-      "description": "Edits prose so it reads as written by a person: a light phrasing pass for an authored draft, or a full rewrite for a machine draft.",
+      "description": "Edits prose so it reads as written by a person.",
       "strict": false
     },
     {
@@ -44,7 +44,7 @@
     {
       "name": "nt-vendor",
       "source": "./plugins/nt-vendor",
-      "description": "Third-party skills mirrored from their upstream repositories. The nt-vendor prefix marks work that is not ours."
+      "description": "Reviewed copies of third-party skills. The nt-vendor prefix marks work that is not ours."
     },
     {
       "name": "wormhook",
