@@ -23,7 +23,7 @@ Pick the layout that makes your point easiest to see.
 
 ## explain _what you measured_
 
-Say what changed and what you compared it with.
+Say what changed and what you compared it with. Define a term here once: main content is Largest Contentful Paint (LCP).
 
 Put dates, sources and sample size alongside the introduction.
 
@@ -46,7 +46,7 @@ Put dates, sources and sample size alongside the introduction.
 
 1. the main content on mobile product pages appears 3.4 seconds sooner [Slide 4](#4)
 2. the cart is still the slowest page, and third-party scripts take 2.4 seconds [Slide 13](#13)
-3. next quarter we'll work on the cart [Slide 20](#20)
+3. in November we'll work on the cart [Slide 20](#20)
 
 ---
 
@@ -56,12 +56,12 @@ Put dates, sources and sample size alongside the introduction.
 
 ## open with _what changed_
 
-Use one sentence to explain why.
+Use one sentence to say what was compared.
 
 - **5.0 s**
   until the main content appears on mobile product pages, down from 8.4 s
 - **77%**
-  less data downloaded, 206 MB to 48 MB
+  less data downloaded, a combined 206 MB to 48 MB
 - **10**
   of 12 audited pages got faster
 
@@ -81,7 +81,7 @@ Use one sentence to explain why.
 
 ## one claim and its _reason_
 
-Cart load time fell from 9.2 s to 6.2 s on mobile. It is still the slowest audited page.
+The cart's main content appears in 6.2 s on mobile, down from 9.2 s. It is still the slowest audited page.
 
 <p class="eyebrow">Mobile cart, median of five runs</p>
 
@@ -94,7 +94,7 @@ Cart load time fell from 9.2 s to 6.2 s on mobile. It is still the slowest audit
 ## show up to _four figures_ in a row
 
 - **77%**
-  less data downloaded, 206 MB to 48 MB across audited pages
+  less data downloaded, a combined 206 MB to 48 MB across audited pages
 - **5.0 s**
   until the main content appears on mobile product pages, down from 8.4 s
 - **0**
@@ -111,9 +111,9 @@ Cart load time fell from 9.2 s to 6.2 s on mobile. It is still the slowest audit
 ## five or six figures wrap to _two_ rows
 
 - **77%**
-  less data downloaded, 206 MB to 48 MB
+  less data downloaded, a combined 206 MB to 48 MB
 - **5.0 s**
-  product page load, <span class="down good">-40.5%</span> from 8.4 s
+  until the product page's main content appears, <span class="down good">-40.5%</span> from 8.4 s
 - **0**
   layout shift on every audited page
 - **10**
@@ -146,12 +146,12 @@ Cart load time fell from 9.2 s to 6.2 s on mobile. It is still the slowest audit
 
 ## compare up to _five rows_
 
-| Page       | Mobile load before | Mobile load after |
-| ---------- | ------------------ | ----------------- |
-| Home       | 7.9 s              | 4.6 s             |
-| Product    | 8.4 s              | 5.0 s             |
-| Cart       | 9.2 s              | 6.2 s             |
-| **Median** | 8.4 s              | 5.0 s             |
+| Page       | Main content before | Main content after |
+| ---------- | ------------------- | ------------------ |
+| Home       | 7.9 s               | 4.6 s              |
+| Product    | 8.4 s               | 5.0 s              |
+| Cart       | 9.2 s               | 6.2 s              |
+| **Median** | 8.4 s               | 5.0 s              |
 
 <p class="eyebrow">Lighthouse mobile LCP, audited pages; a bold first cell lifts its row</p>
 
@@ -211,8 +211,8 @@ Cart load time fell from 9.2 s to 6.2 s on mobile. It is still the slowest audit
 | Product images         | 1.6 s          |
 | Web fonts              | 0.7 s          |
 | Promo banner           | 0.5 s          |
-| _Everything else_      | 0.3 s          |
-| **Cart load time**     | 6.2 s          |
+| _Everything else_      | 1.0 s          |
+| **Main content**       | 6.2 s          |
 
 <p class="eyebrow">Mobile cart, median of five runs; an italic first cell mutes its row, a bold one is the total</p>
 
@@ -298,6 +298,6 @@ _The same check, as the reviewer sees it._
 
 ## explain _where to start_ and why
 
-1. The cart takes longest to load, just before customers pay.
+1. The cart is the slowest page we tested, and it comes just before customers pay.
 2. We have room for three or four changes in the November release.
 3. We'll choose them together, starting with third-party scripts.

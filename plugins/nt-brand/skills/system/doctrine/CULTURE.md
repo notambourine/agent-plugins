@@ -40,13 +40,9 @@ whether there's a quicker way to catch it.
 
 ## Make the call when you can undo it
 
-Within the agreed scope, use your judgment. Here are two ways to tell people
-what you have in mind.
-
-- UNODIR (unless otherwise directed). "We're going ahead with the homepage
-  unless we hear otherwise."
-- Veto. "We're starting with the homepage. Let us know if the cart should go
-  first."
+Within the agreed scope, use your judgment and tell people what you have in
+mind. We call this UNODIR (unless otherwise directed). "We're going ahead with
+the homepage unless we hear otherwise."
 
 If you can try four things in the time it takes to get an answer, you only have
 to be right once to break even. Keep changes small enough to correct in a

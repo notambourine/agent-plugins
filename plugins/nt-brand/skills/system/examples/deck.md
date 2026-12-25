@@ -11,7 +11,7 @@ footer: Ecommerce retailer / Site speed review
 
 # a _faster_ store on mobile
 
-The cart still takes over six seconds. We'll start there next quarter.
+The cart still takes over six seconds. We'll start there in November.
 
 <p class="eyebrow">October 2026</p>
 
@@ -23,7 +23,7 @@ The cart still takes over six seconds. We'll start there next quarter.
 
 ## we tested the _12 busiest pages_ on phones
 
-We compared how long the main content took to appear before and after the September release.
+We compared how long the main content took to appear (Largest Contentful Paint, or LCP) before and after the September release.
 
 We also followed first-time buyers by the month of their first order, to see whether they came back.
 
@@ -46,7 +46,7 @@ We also followed first-time buyers by the month of their first order, to see whe
 
 1. the main content on mobile product pages appears 3.4 seconds sooner [Slide 4](#4)
 2. the cart is still the slowest page, and third-party scripts take 2.4 seconds [Slide 7](#7)
-3. next quarter we'll work on the cart [Slide 9](#9)
+3. in November we'll work on the cart [Slide 9](#9)
 
 ---
 
@@ -59,9 +59,9 @@ We also followed first-time buyers by the month of their first order, to see whe
 Across the pages we tested, phones downloaded less than a quarter as much data.
 
 - **5.0 s**
-  mobile product page LCP, down from 8.4 s
+  until the main content appears on mobile product pages, down from 8.4 s
 - **77%**
-  less data downloaded, 206 MB to 48 MB across audited pages
+  less data downloaded, a combined 206 MB to 48 MB across audited pages
 - **10**
   of 12 audited pages got faster
 
@@ -86,7 +86,7 @@ Across the pages we tested, phones downloaded less than a quarter as much data.
 | 6 Oct  | 4.7 s | 5.1 s       | 6.4 s |
 | 13 Oct | 4.6 s | 5.0 s       | 6.2 s |
 
-<p class="eyebrow">Lighthouse mobile LCP (largest contentful paint), weekly median; released 30 September 2026</p>
+<p class="eyebrow">Lighthouse mobile LCP, weekly median; released 30 September 2026</p>
 
 ---
 
@@ -116,7 +116,7 @@ Across the pages we tested, phones downloaded less than a quarter as much data.
 **What we believe:** the cart matters most because it is the last step before payment.
 
 - **6.2 s**
-  cart load on mobile, down from 9.2 s
+  until the cart's main content appears on mobile, down from 9.2 s
 - **2.4 s**
   of that is spent waiting on third-party scripts
 - **5.0 s**
@@ -138,19 +138,19 @@ Across the pages we tested, phones downloaded less than a quarter as much data.
 | Product images         | 1.6 s          |
 | Web fonts              | 0.7 s          |
 | Promo banner           | 0.5 s          |
-| _Everything else_      | 0.3 s          |
-| **Cart load time**     | 6.2 s          |
+| _Everything else_      | 1.0 s          |
+| **Main content**       | 6.2 s          |
 
-<p class="eyebrow">Mobile cart, the slowest audited page; median of five runs; the parts overlap</p>
+<p class="eyebrow">Time until the mobile cart's main content appears, median of five runs</p>
 
 ---
 
 <!-- _class: opener -->
 
-<p class="eyebrow">03 / Next quarter</p>
+<p class="eyebrow">03 / November</p>
 
-## next quarter we'll work on _the cart_
+## in November we'll work on _the cart_
 
-1. The cart takes longest to load, just before customers pay.
+1. The cart is the slowest page we tested, and it comes just before customers pay.
 2. We have room for three or four changes in the November release.
 3. We'll choose them together, starting with third-party scripts.
