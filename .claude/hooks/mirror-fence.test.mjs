@@ -40,7 +40,7 @@ describe('mirrors it refuses', () => {
   });
 
   it('a path that walks back into a mirror', () => {
-    match(String(denial(edit('vendor/../plugins/nt-brand/skills/system/vars.css'))), /byte mirror/);
+    match(String(denial(edit('scripts/../plugins/nt-brand/skills/system/vars.css'))), /byte mirror/);
   });
 
   it('Write, not just Edit', () => {
@@ -54,12 +54,10 @@ describe('mirrors it refuses', () => {
 
 describe('edits it allows', () => {
   for (const path of [
-    'plugins/nt-vendor/skills/eli5/SKILL.md',
     'plugins/nt-voice/skills/human-voice/SKILL.md',
-    'vendor/NOTICE.md',
     'plugins/nt-brand/skills/audit/SKILL.md', // a sibling of the mirror, not in it
     'plugins/nt-brand/README.md',
-    '.claude/rules/vendored-skills.md',
+    '.claude/rules/brand-mirror.md',
   ]) {
     it(path, () => strictEqual(edit(path), null));
   }

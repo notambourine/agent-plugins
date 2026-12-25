@@ -42,11 +42,6 @@
       "description": "Refuses Shopify CLI and Shopify MCP calls that write to a live storefront. Development themes are the only writable surface, Hydrogen and app deploys are refused, and unknown verbs fail closed."
     },
     {
-      "name": "nt-vendor",
-      "source": "./plugins/nt-vendor",
-      "description": "Reviewed copies of third-party skills. The nt-vendor prefix marks work that is not ours."
-    },
-    {
       "name": "wormhook",
       "source": {
         "source": "url",

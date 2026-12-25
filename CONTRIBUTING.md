@@ -68,13 +68,6 @@ Then read the kit's diff for rules that reach other plugins, such as file naming
 
 Rules: [.claude/rules/brand-mirror.md](.claude/rules/brand-mirror.md).
 
-## Vendored skills
-
-`plugins/nt-vendor/` holds reviewed copies of other people's skills. Nothing updates them
-from upstream.
-
-Rules: [.claude/rules/vendored-skills.md](.claude/rules/vendored-skills.md).
-
 ## Shell in skills
 
 Rules: [.claude/rules/portable-shell.md](.claude/rules/portable-shell.md).

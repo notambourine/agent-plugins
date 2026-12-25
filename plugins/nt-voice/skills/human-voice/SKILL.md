@@ -4,7 +4,7 @@ description: Edit prose so it reads as its author wrote it. Use for AI-sounding 
 allowed-tools: Read, Edit, Grep
 argument-hint: "[<file> | pasted text]"
 ---
-<!-- Adapted from elithrar/dotfiles anti-slop (MIT); see vendor/NOTICE.md. -->
+<!-- Adapted from elithrar/dotfiles anti-slop (MIT); see LICENSE. -->
 
 # Human voice
 
