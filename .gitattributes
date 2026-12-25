@@ -5,7 +5,5 @@
 * text=auto eol=lf
 *.woff2 binary
 
-# Mirrored trees round-trip verbatim: no normalization in either direction.
-vendor/pristine/** -text
-plugins/nt-vendor/skills/** -text
+# The mirrored tree round-trips verbatim: no normalization in either direction.
 plugins/nt-brand/skills/system/** -text

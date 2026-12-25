@@ -29,9 +29,6 @@ const denial = (r) => r?.hookSpecificOutput?.permissionDecision === 'deny'
 
 describe('mirrors it refuses', () => {
   for (const path of [
-    'vendor/pristine/anti-slop/SKILL.md',
-    'vendor/pristine/audit-codebase/references/tells.md',
-    'vendor/NOTICE.md',
     'plugins/nt-brand/skills/system/SKILL.md',
     'plugins/nt-brand/skills/system/assets/tokens.css',
   ]) {
@@ -39,39 +36,34 @@ describe('mirrors it refuses', () => {
   }
 
   it('an absolute path into a mirror', () => {
-    match(String(denial(edit(join(ROOT, 'vendor/pristine/eli5/SKILL.md')))), /merge base/);
+    match(String(denial(edit(join(ROOT, 'plugins/nt-brand/skills/system/SKILL.md')))), /byte mirror/);
   });
 
   it('a path that walks back into a mirror', () => {
-    match(String(denial(edit('plugins/../vendor/NOTICE.md'))), /generated/);
+    match(String(denial(edit('scripts/../plugins/nt-brand/skills/system/vars.css'))), /byte mirror/);
   });
 
   it('Write, not just Edit', () => {
-    match(String(denial(run('Write', { file_path: 'vendor/NOTICE.md' }))), /mirror-fence/);
+    match(String(denial(run('Write', { file_path: 'plugins/nt-brand/skills/system/vars.css' }))), /mirror-fence/);
   });
 
   it('names the command that owns the bytes', () => {
     match(String(denial(edit('plugins/nt-brand/skills/system/SKILL.md'))), /npm run brand:sync/);
-    match(String(denial(edit('vendor/pristine/eli5/SKILL.md'))), /vendor-skills\.mjs pull/);
   });
 });
 
 describe('edits it allows', () => {
   for (const path of [
-    'plugins/nt-vendor/skills/anti-slop/SKILL.md', // the live copy, which is meant to drift
     'plugins/nt-voice/skills/human-voice/SKILL.md',
-    'vendor/manifest.json', // adding a source is a hand-edit by design
-    'vendor/README.md',
     'plugins/nt-brand/skills/audit/SKILL.md', // a sibling of the mirror, not in it
     'plugins/nt-brand/README.md',
-    '.claude/rules/vendored-skills.md',
-    'scripts/vendor-skills.mjs',
+    '.claude/rules/brand-mirror.md',
   ]) {
     it(path, () => strictEqual(edit(path), null));
   }
 
   it('a same-named path outside this repo', () => {
-    strictEqual(edit(join(ROOT, '..', 'elsewhere', 'vendor', 'NOTICE.md')), null);
+    strictEqual(edit(join(ROOT, '..', 'elsewhere', 'plugins/nt-brand/skills/system', 'vars.css')), null);
   });
 
   it('a Bash write, which the sanctioned scripts use', () => {
@@ -79,6 +71,6 @@ describe('edits it allows', () => {
   });
 
   it('the off switch', () => {
-    strictEqual(run('Edit', { file_path: 'vendor/NOTICE.md' }, { NT_MIRROR_FENCE: 'off' }), null);
+    strictEqual(run('Edit', { file_path: 'plugins/nt-brand/skills/system/vars.css' }, { NT_MIRROR_FENCE: 'off' }), null);
   });
 });

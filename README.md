@@ -26,9 +26,8 @@ codex plugin list --json --available -m notambourine |
 ```
 
 Start a new Codex thread after installing. Codex gets `nt-brand`, `nt-dev`, `nt-pm`, and
-`nt-voice`, and it runs their skills but none of their hooks. `nt-seo-spider`,
-`nt-shopify`, and `nt-vendor` depend on a Claude Code MCP server, hook, or skill format
-and install only there.
+`nt-voice`, and it runs their skills but none of their hooks. `nt-seo-spider` and
+`nt-shopify` depend on a Claude Code MCP server or hook and install only there.
 
 ## Plugins
 
@@ -40,7 +39,6 @@ and install only there.
 | `nt-seo-spider` | Screaming Frog's MCP server and a `crawl` skill. Needs SEO Spider 25 or later                                        |
 | `nt-shopify`    | Blocks writes to a live Shopify store                                                                                |
 | `nt-voice`      | Edits prose so it reads as written by a person                                                                       |
-| `nt-vendor`     | Third-party skills: `codebase-design`, `audit-codebase`, `improve-codebase-architecture`, `install-anti-slop`, `eli5` |
 | `wormhook`      | Blocks commands when files match a known supply-chain campaign, and warns on suspicious code                         |
 
 ## Turn plugins on per repo
@@ -87,6 +85,6 @@ blocked command on purpose, run it yourself outside the agent.
 
 ## More
 
-- [CONTRIBUTING.md](CONTRIBUTING.md) covers naming, layout, hooks, and the two mirrors.
-- The license is [MIT](LICENSE). Third-party notices are in
-  [vendor/NOTICE.md](vendor/NOTICE.md).
+- [CONTRIBUTING.md](CONTRIBUTING.md) covers naming, layout, hooks, and the brand mirror.
+- The license is [MIT](LICENSE). `nt-voice` adapts MIT-licensed work and carries its
+  [notice](plugins/nt-voice/skills/human-voice/LICENSE).

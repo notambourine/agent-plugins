@@ -68,18 +68,6 @@ Then read the kit's diff for rules that reach other plugins, such as file naming
 
 Rules: [.claude/rules/brand-mirror.md](.claude/rules/brand-mirror.md).
 
-## Vendored skills
-
-```bash
-node scripts/vendor-skills.mjs check <name>
-node scripts/vendor-skills.mjs verify <name>
-node scripts/vendor-skills.mjs pull <name>
-node scripts/vendor-skills.mjs refs
-```
-
-Review the prose diff of every pull. Rules:
-[.claude/rules/vendored-skills.md](.claude/rules/vendored-skills.md).
-
 ## Shell in skills
 
 Rules: [.claude/rules/portable-shell.md](.claude/rules/portable-shell.md).

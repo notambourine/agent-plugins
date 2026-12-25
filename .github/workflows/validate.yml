@@ -125,10 +125,6 @@ jobs:
       - name: Verify brand-kit mirror
         run: npm run brand
 
-      # Offline half of the vendoring contract; vendor-skills.yml covers the network half.
-      - name: Verify vendored skill merge base
-        run: node scripts/vendor-skills.mjs verify
-
       - name: Check portable shell in first-party skills
         run: node scripts/check-portable.mjs
 
