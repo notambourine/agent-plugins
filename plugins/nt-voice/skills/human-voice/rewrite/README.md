@@ -4,21 +4,6 @@ A portable Markdown skill, version `2.9.1`. It removes 33 patterns of AI writing
 keeping the facts and the author's voice, and it works on pasted text, on a file, or as a
 step inside another task.
 
-## Install
-
-```bash
-npx skills add blader/humanizer --global
-npx skills update humanizer --global
-npx skills add blader/humanizer --global --agent '*'
-```
-
-Omit `--global` to install into one project. In Claude Code:
-
-```text
-/plugin marketplace add blader/humanizer
-/plugin install humanizer@humanizer
-```
-
 ## Use
 
 ```text
