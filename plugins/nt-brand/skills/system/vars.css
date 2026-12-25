@@ -6,16 +6,16 @@
    Generated from tokens/ by scripts/build-tokens.mjs.
    ========================================================= */
 
-:root {
+:root, .theme-dark {
   --nt-pink: #e75a7c; /* Accent Primary: CTAs, highlights, logo */
   --nt-pink-soft: #fbe3ea;
   --nt-pink-deep: #a83758; /* text-grade pink: 5:1 on paper and the pink tints */
   --nt-mint: #58c9b9; /* Complementary: borders, subtle icons */
   --nt-mint-soft: #dcf3ef;
   --nt-mint-deep: #1b6f62; /* text-grade mint: 5:1 on paper and the mint tints */
-  --nt-danger: #f2803d; /* Status, not accent: errors only. Orange, so it never reads as the pink. */
-  --nt-danger-soft: #fbe6da;
-  --nt-danger-deep: #a8440f; /* text-grade danger: 5:1 on canvas, paper, and its tint */
+  --nt-danger: #ff5238; /* Status, not accent: errors only. A clear red: a darkened orange turns brown. */
+  --nt-danger-soft: #ffe3dd;
+  --nt-danger-deep: #c4260a; /* text-grade danger: 5:1 on canvas, paper, and its tint */
   --nt-ink: #000000; /* Neutral Primary: headlines, rules */
   --nt-ink-70: #404040;
   --nt-mid: #776c72; /* Neutral Mid-tone: secondary text */
@@ -55,8 +55,8 @@
   --support-soft: rgba(88, 201, 185, 0.16);
   --support-fg: #8fdcd0; /* mint text on a mint tint: badge */
   --danger: var(--nt-danger); /* error border and icon; status, never decoration */
-  --danger-soft: rgba(242, 128, 61, 0.16);
-  --danger-fg: #ffb38a; /* error text, on the page or on the danger tint */
+  --danger-soft: rgba(255, 82, 56, 0.16);
+  --danger-fg: #ff8a75; /* error text, on the page or on the danger tint */
   --line: var(--nt-border);
   --line-soft: var(--nt-border-soft);
   --line-control: var(--nt-border-control); /* input, switch, checkbox, radio boundary */
@@ -67,26 +67,26 @@
   --nt-font-jetbrains: 'JetBrains Mono', ui-monospace, 'SF Mono', Monaco, monospace;
   --font-wordmark: var(--nt-font-nunito); /* the lockup, nothing else */
   --font-display: var(--nt-font-hanken); /* headings */
-  --font-accent: var(--nt-font-jetbrains); /* eyebrows, labels, buttons: the body face, heavier */
-  --font-body: var(--nt-font-jetbrains); /* running text */
-  --font-mono: var(--nt-font-jetbrains); /* code: same face */
+  --font-accent: var(--nt-font-hanken); /* labels and buttons: the body face, heavier */
+  --font-body: var(--nt-font-hanken); /* sentences */
+  --font-mono: var(--nt-font-jetbrains); /* figures, chart labels, sources, code */
   --fs-display: clamp(2.5rem, 1.82rem + 2.9vw, 3.5625rem); /* fluid: 40px floor holds "tambourine." at 375px, 57px from 960px up */
   --fs-h1: 2.6875rem; /* 43px */
   --fs-h2: 2rem; /* 32px */
   --fs-h3: 1.5rem; /* 24px */
   --fs-h4: 1.125rem; /* 18px */
-  --fs-lede: 1rem; /* 16px, the intro paragraph */
-  --fs-reading: 0.9375rem; /* 15px for long-form reading on screen */
-  --fs-body: 0.8125rem; /* 13px for controls, short copy and code */
-  --fs-small: 0.875rem; /* 14px for introductions and large buttons */
-  --fs-caption: 0.75rem; /* 12px: captions, badges, footer */
+  --fs-lede: 1.3125rem; /* 21px, the intro paragraph */
+  --fs-reading: 1.0625rem; /* 17px for long-form reading on screen */
+  --fs-body: 1rem; /* 16px for controls and copy */
+  --fs-small: 0.875rem; /* 14px for small controls and tables */
+  --fs-caption: 0.8125rem; /* 13px: captions, badges, footer */
   --lh-display: 1.05;
   --lh-h: 1.15;
   --lh-lede: 1.5;
-  --lh-body: 1.7;
+  --lh-body: 1.55;
   --lh-tight: 1.3; /* h3, h4, and labels that wrap */
-  --ls-display: -0.03em;
-  --ls-tight: -0.02em;
+  --ls-display: -0.045em;
+  --ls-tight: -0.03em;
   --ls-body: 0em;
   --ls-allcaps: 0.08em;
   --fw-regular: 400;

@@ -7,21 +7,17 @@ footer: Ecommerce retailer / Weekly recap
 
 <!-- _class: lead -->
 
-<p class="eyebrow">Weekly recap</p>
+# the cart loads three seconds sooner
 
-# cart load, 9.2 s to _6.2 s_
-
-Shipped, worked through, in progress, and in review this week.
-
-<p class="eyebrow">6 to 10 October 2026</p>
+Weekly recap, 6 to 10 October 2026
 
 ---
 
 <!-- _class: split -->
 
-<p class="eyebrow">01 / Shipped</p>
+<p class="eyebrow">Shipped</p>
 
-## shipped this _week_
+## mobile cart load went from 9.2 s to 6.2 s
 
 - Gift cards at checkout
 - Lighter mobile pages
@@ -29,20 +25,22 @@ Shipped, worked through, in progress, and in review this week.
 - Sale page sort order
 - Size chart on mobile
 
+<p class="eyebrow">Time until the main content appears, Lighthouse mobile, before and after 8 October 2026.</p>
+
 ---
 
-<p class="eyebrow">02 / Worked through</p>
+<p class="eyebrow">Worked through</p>
 
-## worked _through_
+## two problems on mobile pages are fixed
 
 - Mobile pages loaded full-size images: smaller sizes served, pages 4x lighter
 - Promo banner shifted the layout: space reserved, banner holds its place
 
 ---
 
-<p class="eyebrow">03 / In progress</p>
+<p class="eyebrow">In progress</p>
 
-## in _progress_
+## holiday landing pages are underway
 
 - Image resizing at the edge
 - Page-weight budget in CI
@@ -50,9 +48,9 @@ Shipped, worked through, in progress, and in review this week.
 
 ---
 
-<p class="eyebrow">04 / In review</p>
+<!-- _class: close -->
 
-## in _review_
+## two changes are in review
 
 - Removing the unused A/B script
 - Cart font preload

@@ -31,8 +31,8 @@
   --color-border-control: var(--line-control);
   --font-wordmark: var(--nt-font-nunito);
   --font-display: var(--nt-font-hanken);
-  --font-accent: var(--nt-font-jetbrains);
-  --font-body: var(--nt-font-jetbrains);
+  --font-accent: var(--nt-font-hanken);
+  --font-body: var(--nt-font-hanken);
   --font-mono: var(--nt-font-jetbrains);
   --text-display: var(--fs-display);
   --text-h1: var(--fs-h1);

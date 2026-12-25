@@ -69,9 +69,11 @@ draft with it.
 
 - Start from the skill's example in [examples/](examples/). Keep its slide order and
   section names, replace its content with this run's, and drop empty sections.
-- nt-brand's `references/decks.md` owns slide shapes, front matter, and export. Pass
-  `$KIT/deck-standalone.css` to `--theme-set`. The theme carries all styling, so never add
-  a `<style>` block.
+- nt-brand's `references/decks.md` owns slide design, front matter, and export. Pass
+  `$KIT/deck-standalone.css` to `--theme-set` and `$KIT/deck-engine.mjs` to `--engine`.
+- Open on `lead` and end on `close`. When no built-in shape shows the point, compose the
+  slide in a `<style scoped>` block with colors and fonts from the kit's tokens.
+- Put the earlier value or the target beside every big number.
 
 ## Documents
 

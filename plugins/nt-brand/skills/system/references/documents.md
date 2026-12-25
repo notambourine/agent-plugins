@@ -43,9 +43,8 @@ pandoc <slug>.md -f gfm+yaml_metadata_block -s --embed-resources \
 
 ## Lay out the document
 
-- Start with `# NoTambourine · Client (*SOW 2*)`. Both parties appear in the
-  title. You can leave them out of the body. Only the short document name gets
-  emphasis.
+- Start with `# NoTambourine · Client (SOW 2)`. Both parties appear in the
+  title. You can leave them out of the body.
 - State the purpose in the first paragraph. It prints in larger type. Put
   references in the next paragraph.
 - Give each section an H2 and each clause an H3. The stylesheet colors H2s and

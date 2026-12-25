@@ -38,9 +38,8 @@
 .nt-prose h1 { font-size: 2em; line-height: 1.15; }
 .nt-prose h2 { font-size: 1.5em; }
 .nt-prose h3 { font-size: 1.25em; }
-/* At body size a grotesk h4 barely differs from the h3; the mono does. */
 .nt-prose h4 {
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-size: 1em;
   font-weight: var(--fw-semibold);
   letter-spacing: 0;
@@ -53,16 +52,14 @@
 /* The line under the title is the document's purpose: a lede, so a reader
    knows where to start in a column of one face. */
 .nt-prose > h1 + p { color: var(--fg1); font-size: 1.125em; line-height: 1.5; }
-/* One word per headline, as on every other surface. */
-.nt-prose h1 em { color: var(--accent-text); font-style: italic; }
 /* A grey page reads as unbranded, so section heads and bullets carry the accent. */
 .nt-prose h2 { color: var(--accent-text); }
 
 /* Markers sit flush with the text column and nested markers land under the
-   parent's text. ch is exact in a mono face, so the indent is the marker. A
+   parent's text. A
    no-break space, because Chrome collapses a plain one and glues the bullet on. */
-.nt-prose ul { padding-left: 2ch; list-style-type: "\2022\00a0"; }
-.nt-prose ol { padding-left: 3ch; }
+.nt-prose ul { padding-left: 0.7em; list-style-type: "\2022\00a0"; }
+.nt-prose ol { padding-left: 1.25em; }
 .nt-prose :is(ul, ol) :is(ul, ol) { margin-top: 0.25em; }
 .nt-prose li + li { margin-top: 0.375em; }
 .nt-prose li::marker { color: var(--fg3); font-variant-numeric: tabular-nums; }
@@ -71,12 +68,12 @@
 .nt-prose li > p + p { margin-top: 0.5em; }
 
 /* The box takes the marker's slot, so a checklist aligns with the bullets. */
-.nt-prose li:has(> input[type="checkbox"]) { list-style: none; }
-.nt-prose li > input[type="checkbox"] {
+.nt-prose li:has(> input[type="checkbox"], > label > input[type="checkbox"]) { list-style: none; }
+.nt-prose :is(li, li > label) > input[type="checkbox"] {
   width: 0.9em;
   height: 0.9em;
   vertical-align: -0.1em;
-  margin: 0 calc(2ch - 0.9em) 0 -2ch;
+  margin: 0 0.35em 0 -0.7em;
   accent-color: var(--support);
 }
 .nt-prose li:has(> input:checked) { color: var(--fg3); }

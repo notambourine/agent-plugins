@@ -55,7 +55,8 @@ collides with neither.
 
 Use raw `var()` strings so each element reads its local theme. With
 `stylex.defineVars`, the browser resolves values on `:root`. Elements inside
-`.theme-light` can then inherit the dark value.
+`.theme-light` can then inherit the dark value. Use `.theme-dark` for a dark
+section on a light page.
 
 If you enable `useCSSLayers`, unlayered rules such as the `h1` in `elements.css`
 take precedence over StyleX. Put the base styles in a layer:
@@ -66,34 +67,34 @@ take precedence over StyleX. Put the base styles in a layer:
 
 ## Choose the files you need
 
-| Link this             | To get                                                                                           |
-| --------------------- | ------------------------------------------------------------------------------------------------ |
-| `tokens.css`          | Fonts, design tokens and default HTML styles.                                                    |
-| `vars.css`            | Design tokens only. Use this if you supply your own fonts and base styles.                       |
-| `components.css`      | The page shell, `.nt-btn`, `.nt-card` and the rest, all `var()`-based.                           |
-| `tailwind.css`        | `vars.css` plus a Tailwind v4 `@theme`, so a Tailwind surface needs no bridge.                   |
-| `examples/`           | Copyable HTML for every component and the page shell, a starter deck and a deck shape catalogue. |
-| `tokens/`             | The source of `vars.css` and `tailwind.css`, in DTCG format.                                     |
-| `deck.css`            | The Marpit slide theme, 960x540. Load `tokens.css` on the page too.                              |
-| `deck-engine.mjs`     | The marp-cli engine that sizes cohort, bars and line slides from their tables.                   |
-| `deck-standalone.css` | `deck.css` with faces, tokens and logo inlined, for marp-cli PDF export.                         |
-| `prose.css`           | `.nt-prose` for rendered markdown, on screen and on paper.                                       |
-| `print.css`           | `.print-doc`: Letter page box, paper density and the first-page lockup.                          |
-| `doc-standalone.css`  | `prose.css` and `print.css` with faces, tokens and logo inlined, for document PDFs.              |
-| `doc-template.html`   | The pandoc template that wraps markdown for `doc-standalone.css`.                                |
-| `logo/`               | The mark, the lockup, the icons and the rasters cut from them.                                   |
-| `doctrine/`           | Client commitments and internal working practices. The site publishes edited versions.           |
+| Link this             | To get                                                                                 |
+| --------------------- | -------------------------------------------------------------------------------------- |
+| `tokens.css`          | Fonts, design tokens and default HTML styles.                                          |
+| `vars.css`            | Design tokens only. Use this if you supply your own fonts and base styles.             |
+| `components.css`      | The page shell, `.nt-btn`, `.nt-card` and the rest, all `var()`-based.                 |
+| `tailwind.css`        | `vars.css` plus a Tailwind v4 `@theme`, so a Tailwind surface needs no bridge.         |
+| `examples/`           | Copyable HTML for every component and the page shell, and three example decks.         |
+| `tokens/`             | The source of `vars.css` and `tailwind.css`, in DTCG format.                           |
+| `deck.css`            | The Marpit slide theme, 960x540. Load `tokens.css` on the page too.                    |
+| `deck-engine.mjs`     | The marp-cli engine that sizes cohort, bars and line slides from their tables.         |
+| `deck-standalone.css` | `deck.css` with faces, tokens and logo inlined, for marp-cli PDF export.               |
+| `prose.css`           | `.nt-prose` for rendered markdown, on screen and on paper.                             |
+| `print.css`           | `.print-doc`: Letter page box, paper density and the first-page lockup.                |
+| `doc-standalone.css`  | `prose.css` and `print.css` with faces, tokens and logo inlined, for document PDFs.    |
+| `doc-template.html`   | The pandoc template that wraps markdown for `doc-standalone.css`.                      |
+| `logo/`               | The mark, the lockup, the icons and the rasters cut from them.                         |
+| `doctrine/`           | Client commitments and internal working practices. The site publishes edited versions. |
 
 ## Build a page with the kit
 
 Load `tokens.css` before `components.css`. Add `prose.css` for articles.
 
-| To build        | Start with                                                                                                                                                         |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Homepage        | [Hero](examples/hero.html) with the static lockup, a two-column introduction and one result. Insert the shipping board at the HTML comment when data is available. |
-| Project summary | [Engagement](examples/engagement.html). Copy the `.nt-result` figure by itself for a standalone comparison.                                                        |
-| Reading page    | [Prose](examples/prose.html). The `.nt-reading` wrapper sets the measure and type size. Tailwind projects can also use `text-reading`.                             |
-| Shipping board  | Add `.nt-board-intro` to the header above the heatmap. Keep the application's data and table markup.                                                               |
+| To build        | Start with                                                                                                                                               |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Homepage        | [Home](examples/home.html): black cover, paper sections, one mint result, black close. Insert the header, footer and shipping band at the HTML comments. |
+| Project summary | [Engagement](examples/engagement.html). Copy the `.nt-result` figure by itself for a standalone comparison.                                              |
+| Reading page    | [Prose](examples/prose.html). The `.nt-reading` wrapper sets the measure and type size. Tailwind projects can also use `text-reading`.                   |
+| Shipping board  | Add `.nt-board-intro` to the header above the heatmap. Keep the application's data and table markup.                                                     |
 
 The [visual guide](references/visual.md) explains how to use the components. The
 Storybook comparison at `/compare` includes design studies and a dated board

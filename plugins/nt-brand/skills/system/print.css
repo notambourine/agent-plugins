@@ -17,12 +17,12 @@
   background: var(--bg, #faf8f9);
   @bottom-right {
     content: counter(page) " / " counter(pages);
-    font: 7pt var(--font-body, "JetBrains Mono", monospace);
+    font: 7pt var(--font-mono, "JetBrains Mono", monospace);
     color: var(--fg3, #5e555a);
   }
   /* doc-template.html fills in the document ID; a CSS file cannot read it. */
   @bottom-left {
-    font: 7pt var(--font-body, "JetBrains Mono", monospace);
+    font: 7pt var(--font-mono, "JetBrains Mono", monospace);
     color: var(--fg3, #5e555a);
   }
 }
@@ -33,10 +33,8 @@
 /* Paper, not the screen canvas: a sheet has no white cards to lift off it. */
 .print-doc.theme-light { --bg: var(--nt-paper); }
 .print-doc body { margin: 0; padding: 0; }
-/* A mono face sets wide and tall: 9.5pt reads like a 10.5pt proportional
-   contract. The column takes the full page so the rules line up with the
-   lockup's; at this size that is about 80 characters. */
-.print-doc .nt-prose { font-size: 9.5pt; line-height: 1.5; max-width: none; }
+/* The column takes the full page so the rules line up with the lockup's. */
+.print-doc .nt-prose { font-size: 10.5pt; line-height: 1.5; max-width: none; }
 .print-doc .nt-prose h1 { font-size: 1.75em; }
 .print-doc .nt-prose h2 { font-size: 1.35em; }
 .print-doc .nt-prose h3 { font-size: 1.1em; }
