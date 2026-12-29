@@ -62,12 +62,21 @@ agree or disagree with.
 - After: "The cart takes six seconds to load. We have room for three changes in
   November. We'll choose them together, starting with the scripts."
 
+**Sound like someone who enjoys the work.** The first version labels the data.
+Say how we feel about it, and let the page's numbers back it up.
+
+- Before: "How often we ship"
+- After: "We like launch days. We have a lot of them."
+
 ## Give the lab report, not the diagnosis
 
-When you draft for us, report what was measured, how, over what period and
-against what. Include what else could explain it and what the data can't tell
-us. The person who knows the client decides what it means and what to do next.
-If they've given you a view to include, mark it as one: `**What we believe:**`.
+This covers client results, reports and review decks. Our own site and marketing
+copy should have a point of view.
+
+Report what was measured, how, over what period and against what. Include what
+else could explain it and what the data can't tell us. The person who knows the
+client decides what it means and what to do next. If they've given you a view to
+include, mark it as one: `**What we believe:**`.
 
 ## Facts
 

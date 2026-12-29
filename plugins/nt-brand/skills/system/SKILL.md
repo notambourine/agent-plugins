@@ -27,9 +27,10 @@ description:
 - **Installation and assets.** The [README](README.md) covers integration and
   file selection.
 
-When you draft for us, give the lab report, not the diagnosis: what was
-measured, against what and what it can't tell us. The person who knows the
-client decides what it means.
+In client results, reports and review decks, give the lab report, not the
+diagnosis: what was measured, against what and what it can't tell us. The person
+who knows the client decides what it means. Our own site and marketing copy
+should have a point of view.
 
 ## Name shared files
 
