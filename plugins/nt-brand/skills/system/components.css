@@ -250,9 +250,10 @@ select.nt-input { cursor: pointer; }
 /* --- Homepage and project results -------------------------- */
 .nt-board-intro h1 { margin-block: var(--sp-3) var(--sp-4); }
 .nt-board-intro p:not(.eyebrow) {
-  max-width: 68ch;
+  max-width: 33em;
   margin-top: var(--sp-3);
-  font-size: var(--fs-small);
+  font-size: var(--fs-lede);
+  line-height: var(--lh-lede);
 }
 
 /* The black opening and closing of a page: the brand's own light, from the
