@@ -1,11 +1,11 @@
 ---
-name: merge-deps
-description: Merge a repo's open Dependabot PRs, fixing the red ones and surfacing what each upgrade asks of the repo or offers it. Use when the user asks to merge deps, clear Dependabot, or update dependencies.
+name: dependabot
+description: Audit and merge Dependabot PRs, checking what changed upstream against how the repo uses it and fixing the red ones. Use before merging any dependency-bump PR, including a single linked one, and when the user says dependabot, dep bot, dep audit, audit deps, merge deps, clear Dependabot, or update dependencies.
 allowed-tools: Bash, Read, Edit, Write, Glob, Grep, AskUserQuestion
 argument-hint: "[pr-number ...]"
 ---
 
-# Merge deps
+# Dependabot
 
 The user has opened this repo and asked you to handle its Dependabot PRs. You own the
 diligence on them. Nobody else will read the release notes, and nobody else will check
