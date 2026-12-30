@@ -1,6 +1,6 @@
 ---
-name: dependabot
-description: Audit and merge Dependabot PRs, checking what changed upstream against how the repo uses it and fixing the red ones. Use before merging any dependency-bump PR, including a single linked one, and when the user says dependabot, dep bot, dep audit, audit deps, merge deps, clear Dependabot, or update dependencies.
+name: land-deps
+description: Audit and merge Dependabot PRs, checking what changed upstream against how the repo uses it and fixing the red ones. Use before merging any dependency-bump PR, including a single linked one, and when the user says dependabot, dep bot, dep audit, audit deps, land deps, merge deps, clear Dependabot, or update dependencies.
 allowed-tools: Bash, Read, Edit, Write, Glob, Grep, AskUserQuestion
 argument-hint: "[pr-number ...]"
 ---
